@@ -1,0 +1,649 @@
+{
+  "verified_at": "2026-12-22",
+  "scope": "Remote GitHub Actions PR acceptance",
+  "git": {
+    "central_repository": "wenweii/security-ci",
+    "central_acceptance_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "central_branch": "security-ci-p0",
+    "demo_repository": "wenweii/laravel-security-demo",
+    "demo_pinned_branch": "security-ci-p0",
+    "demo_pinned_sha": "6706c392572057a8712ffce6c1a4bba9506dcda5"
+  },
+  "branch_before": {
+    "name": "main",
+    "sha": "90dd3d805bb48e668565dff89e020619b7084f74",
+    "protected": true,
+    "protection": {
+      "enabled": true,
+      "required_status_checks": {
+        "enforcement_level": "everyone",
+        "contexts": [
+          "security-gate / security-gate"
+        ],
+        "checks": [
+          {
+            "context": "security-gate / security-gate",
+            "app_id": 15368
+          }
+        ]
+      }
+    }
+  },
+  "branch_after": {
+    "name": "main",
+    "sha": "90dd3d805bb48e668565dff89e020619b7084f74",
+    "protected": true,
+    "protection": {
+      "enabled": true,
+      "required_status_checks": {
+        "enforcement_level": "everyone",
+        "contexts": [
+          "security-gate / security-gate"
+        ],
+        "checks": [
+          {
+            "context": "security-gate / security-gate",
+            "app_id": 15368
+          }
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "test": "TC-01",
+      "run": {
+        "id": 50978940455,
+        "name": "Laravel Security CI",
+        "event": "pull_request",
+        "head_branch": "test/p0-tc01",
+        "head_sha": "971870a846d9cd0396670ac916e32ff54caa0cd1",
+        "path": ".github/workflows/security-ci.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50978940455",
+        "check_suite_id": 137730618149,
+        "run_attempt": 1,
+        "created_at": "2026-12-22T05:13:20Z",
+        "updated_at": "2026-12-22T05:14:17Z",
+        "referenced_workflows": [
+          {
+            "path": "wenweii/security-ci/.github/workflows/laravel-security-required.yml@787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+            "sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7"
+          }
+        ]
+      },
+      "pr": {
+        "number": 10,
+        "html_url": "https://github.com/wenweii/laravel-security-demo/pull/10",
+        "head": "971870a846d9cd0396670ac916e32ff54caa0cd1",
+        "base": "90dd3d805bb48e668565dff89e020619b7084f74",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "merge_commit_sha": "8a23f3532f461029a3b63bd89b1bc8b6a4c33142",
+        "updated_at": "2026-12-22T05:13:15Z"
+      },
+      "job": {
+        "id": 157382086972,
+        "name": "security-gate / security-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50978940455/job/157382086972",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 17512384736,
+          "name": "security-ci-report",
+          "size_in_bytes": 9084,
+          "expired": false,
+          "created_at": "2026-12-22T05:14:14Z",
+          "expires_at": "2027-03-22T05:13:21Z",
+          "updated_at": "2026-12-22T05:14:14Z",
+          "workflow_run": {
+            "id": 50978940455,
+            "repository_id": 1459801358,
+            "head_repository_id": 1459801358,
+            "head_branch": "test/p0-tc01",
+            "head_sha": "971870a846d9cd0396670ac916e32ff54caa0cd1"
+          },
+          "digest": "sha256:64c5061af2725bcfa7576ca5b40a784f6dc30fdd50d8b7cf4f054bc3de76250b",
+          "archive_download_url": "https://api.github.com/repos/wenweii/laravel-security-demo/actions/artifacts/17512384736/zip",
+          "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50978940455/artifacts/17512384736",
+          "local_zip": "tc-01-security-ci-report.zip"
+        }
+      ],
+      "log_excerpt": [
+        "2026-12-22T05:13:45.3659434Z [command]/usr/bin/git rev-parse --verify --quiet 787261fa5441c8cfcfbaafacf2db1e6d03cd20d7^{object}",
+        "2026-12-22T05:14:04.9857378Z composer exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:05.9144054Z gitleaks exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:09.4392924Z semgrep-error exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:11.6928792Z semgrep-warning exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:13.9563946Z semgrep-info exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:14.0230114Z   retention-days: 90",
+        "2026-12-22T05:14:14.9804725Z Artifact security-ci-report has been successfully uploaded! Final size is 9084 bytes. Artifact ID is 17512384736",
+        "2026-12-22T05:14:14.9974523Z Security gate PASSED."
+      ]
+    },
+    {
+      "test": "TC-02",
+      "run": {
+        "id": 50979014692,
+        "name": "Laravel Security CI",
+        "event": "pull_request",
+        "head_branch": "test/p0-tc02",
+        "head_sha": "c9c7e47cc191173a77c248870b0f038f826eaf81",
+        "path": ".github/workflows/security-ci.yml",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979014692",
+        "check_suite_id": 137730806672,
+        "run_attempt": 1,
+        "created_at": "2026-12-22T05:13:49Z",
+        "updated_at": "2026-12-22T05:14:25Z",
+        "referenced_workflows": [
+          {
+            "path": "wenweii/security-ci/.github/workflows/laravel-security-required.yml@787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+            "sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7"
+          }
+        ]
+      },
+      "pr": {
+        "number": 11,
+        "html_url": "https://github.com/wenweii/laravel-security-demo/pull/11",
+        "head": "c9c7e47cc191173a77c248870b0f038f826eaf81",
+        "base": "90dd3d805bb48e668565dff89e020619b7084f74",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "blocked",
+        "merge_commit_sha": "7e0b80855d72e2e9add7b78c59d8cc588a203c71",
+        "updated_at": "2026-12-22T05:13:43Z"
+      },
+      "job": {
+        "id": 157382326175,
+        "name": "security-gate / security-gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979014692/job/157382326175",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Post Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 17514141086,
+          "name": "security-ci-report",
+          "size_in_bytes": 11168,
+          "expired": false,
+          "created_at": "2026-12-22T05:14:20Z",
+          "expires_at": "2027-03-22T05:13:49Z",
+          "updated_at": "2026-12-22T05:14:20Z",
+          "workflow_run": {
+            "id": 50979014692,
+            "repository_id": 1459801358,
+            "head_repository_id": 1459801358,
+            "head_branch": "test/p0-tc02",
+            "head_sha": "c9c7e47cc191173a77c248870b0f038f826eaf81"
+          },
+          "digest": "sha256:6942dc3545633df2c1a946ce20979d61b9a8435c6a915d6dd58c6373e7f803d9",
+          "archive_download_url": "https://api.github.com/repos/wenweii/laravel-security-demo/actions/artifacts/17514141086/zip",
+          "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979014692/artifacts/17514141086",
+          "local_zip": "tc-02-security-ci-report.zip"
+        }
+      ],
+      "log_excerpt": [
+        "2026-12-22T05:13:57.6270425Z [command]/usr/bin/git rev-parse --verify --quiet 787261fa5441c8cfcfbaafacf2db1e6d03cd20d7^{object}",
+        "2026-12-22T05:14:12.3044259Z composer exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:13.0239850Z gitleaks exit code 1. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:15.3457493Z semgrep-error exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:17.4172373Z semgrep-warning exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:19.4990256Z semgrep-info exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:19.5633860Z   retention-days: 90",
+        "2026-12-22T05:14:20.9741800Z Artifact security-ci-report has been successfully uploaded! Final size is 11168 bytes. Artifact ID is 17514141086",
+        "2026-12-22T05:14:20.9935024Z ##[error]Security gate did not pass. Review the security summary and available evidence."
+      ]
+    },
+    {
+      "test": "TC-03",
+      "run": {
+        "id": 50979031145,
+        "name": "Laravel Security CI",
+        "event": "pull_request",
+        "head_branch": "test/p0-tc03",
+        "head_sha": "fde1268ba6db93517de474c4360b49e97f110e86",
+        "path": ".github/workflows/security-ci.yml",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979031145",
+        "check_suite_id": 137730848360,
+        "run_attempt": 1,
+        "created_at": "2026-12-22T05:13:55Z",
+        "updated_at": "2026-12-22T05:14:30Z",
+        "referenced_workflows": [
+          {
+            "path": "wenweii/security-ci/.github/workflows/laravel-security-required.yml@787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+            "sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7"
+          }
+        ]
+      },
+      "pr": {
+        "number": 12,
+        "html_url": "https://github.com/wenweii/laravel-security-demo/pull/12",
+        "head": "fde1268ba6db93517de474c4360b49e97f110e86",
+        "base": "90dd3d805bb48e668565dff89e020619b7084f74",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "blocked",
+        "merge_commit_sha": "1ed4b540e1d2aa54d3ac3ab33400ca266566fed1",
+        "updated_at": "2026-12-22T05:13:48Z"
+      },
+      "job": {
+        "id": 157382380992,
+        "name": "security-gate / security-gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979031145/job/157382380992",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Post Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 17514271619,
+          "name": "security-ci-report",
+          "size_in_bytes": 11741,
+          "expired": false,
+          "created_at": "2026-12-22T05:14:27Z",
+          "expires_at": "2027-03-22T05:13:55Z",
+          "updated_at": "2026-12-22T05:14:27Z",
+          "workflow_run": {
+            "id": 50979031145,
+            "repository_id": 1459801358,
+            "head_repository_id": 1459801358,
+            "head_branch": "test/p0-tc03",
+            "head_sha": "fde1268ba6db93517de474c4360b49e97f110e86"
+          },
+          "digest": "sha256:51455314129c4701ad2c11861d8e337f22b7222853ed92042c5f05f603f55c99",
+          "archive_download_url": "https://api.github.com/repos/wenweii/laravel-security-demo/actions/artifacts/17514271619/zip",
+          "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979031145/artifacts/17514271619",
+          "local_zip": "tc-03-security-ci-report.zip"
+        }
+      ],
+      "log_excerpt": [
+        "2026-12-22T05:14:03.5731529Z [command]/usr/bin/git rev-parse --verify --quiet 787261fa5441c8cfcfbaafacf2db1e6d03cd20d7^{object}",
+        "2026-12-22T05:14:18.1234626Z composer exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:18.9214022Z gitleaks exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:21.5816971Z semgrep-error exit code 1. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:24.0955553Z semgrep-warning exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:26.4893885Z semgrep-info exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:26.5600982Z   retention-days: 90",
+        "2026-12-22T05:14:27.2795339Z Artifact security-ci-report has been successfully uploaded! Final size is 11741 bytes. Artifact ID is 17514271619",
+        "2026-12-22T05:14:27.3010740Z ##[error]Security gate did not pass. Review the security summary and available evidence."
+      ]
+    },
+    {
+      "test": "TC-04",
+      "run": {
+        "id": 50979044347,
+        "name": "Laravel Security CI",
+        "event": "pull_request",
+        "head_branch": "test/p0-tc04",
+        "head_sha": "a721bacf27bb5d09e61487b5b449d7ed6049de15",
+        "path": ".github/workflows/security-ci.yml",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979044347",
+        "check_suite_id": 137730882360,
+        "run_attempt": 1,
+        "created_at": "2026-12-22T05:14:00Z",
+        "updated_at": "2026-12-22T05:14:41Z",
+        "referenced_workflows": [
+          {
+            "path": "wenweii/security-ci/.github/workflows/laravel-security-required.yml@787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+            "sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7"
+          }
+        ]
+      },
+      "pr": {
+        "number": 13,
+        "html_url": "https://github.com/wenweii/laravel-security-demo/pull/13",
+        "head": "a721bacf27bb5d09e61487b5b449d7ed6049de15",
+        "base": "90dd3d805bb48e668565dff89e020619b7084f74",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "blocked",
+        "merge_commit_sha": "03f8fe73d1b423e7ade44ab99a9295fbf6afc408",
+        "updated_at": "2026-12-22T05:13:53Z"
+      },
+      "job": {
+        "id": 157382424536,
+        "name": "security-gate / security-gate",
+        "status": "completed",
+        "conclusion": "failure",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979044347/job/157382424536",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "failure"
+          },
+          {
+            "name": "Post Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 17514126025,
+          "name": "security-ci-report",
+          "size_in_bytes": 19367,
+          "expired": false,
+          "created_at": "2026-12-22T05:14:38Z",
+          "expires_at": "2027-03-22T05:14:00Z",
+          "updated_at": "2026-12-22T05:14:38Z",
+          "workflow_run": {
+            "id": 50979044347,
+            "repository_id": 1459801358,
+            "head_repository_id": 1459801358,
+            "head_branch": "test/p0-tc04",
+            "head_sha": "a721bacf27bb5d09e61487b5b449d7ed6049de15"
+          },
+          "digest": "sha256:5fda2eef08cee23c1e844a32ee78bb82ab38216cdcf9e94d2b9d856153f73982",
+          "archive_download_url": "https://api.github.com/repos/wenweii/laravel-security-demo/actions/artifacts/17514126025/zip",
+          "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979044347/artifacts/17514126025",
+          "local_zip": "tc-04-security-ci-report.zip"
+        }
+      ],
+      "log_excerpt": [
+        "2026-12-22T05:14:09.6726432Z [command]/usr/bin/git rev-parse --verify --quiet 787261fa5441c8cfcfbaafacf2db1e6d03cd20d7^{object}",
+        "2026-12-22T05:14:23.8327357Z composer exit code 1. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:24.8165623Z gitleaks exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:27.9468203Z semgrep-error exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:30.4872854Z semgrep-warning exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:33.0206499Z semgrep-info exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:37.4024900Z   retention-days: 90",
+        "2026-12-22T05:14:38.3261754Z Artifact security-ci-report has been successfully uploaded! Final size is 19367 bytes. Artifact ID is 17514126025",
+        "2026-12-22T05:14:38.3482682Z ##[error]Security gate did not pass. Review the security summary and available evidence."
+      ]
+    },
+    {
+      "test": "TC-05",
+      "run": {
+        "id": 50979055746,
+        "name": "Laravel Security CI",
+        "event": "pull_request",
+        "head_branch": "test/p0-tc05",
+        "head_sha": "cdb29fc22bcbf282d6b09b406e00b6ad421260ce",
+        "path": ".github/workflows/security-ci.yml",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979055746",
+        "check_suite_id": 137730910912,
+        "run_attempt": 1,
+        "created_at": "2026-12-22T05:14:04Z",
+        "updated_at": "2026-12-22T05:14:39Z",
+        "referenced_workflows": [
+          {
+            "path": "wenweii/security-ci/.github/workflows/laravel-security-required.yml@787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+            "sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7"
+          }
+        ]
+      },
+      "pr": {
+        "number": 14,
+        "html_url": "https://github.com/wenweii/laravel-security-demo/pull/14",
+        "head": "cdb29fc22bcbf282d6b09b406e00b6ad421260ce",
+        "base": "90dd3d805bb48e668565dff89e020619b7084f74",
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "clean",
+        "merge_commit_sha": "589c2c8a8ace7700ea39d606e72e7a422ae300b2",
+        "updated_at": "2026-12-22T05:13:58Z"
+      },
+      "job": {
+        "id": 157382462130,
+        "name": "security-gate / security-gate",
+        "status": "completed",
+        "conclusion": "success",
+        "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979055746/job/157382462130",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Run the centrally maintained security checks",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the central workflow revision",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Post Check out the caller repository",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ]
+      },
+      "artifacts": [
+        {
+          "id": 17513637676,
+          "name": "security-ci-report",
+          "size_in_bytes": 9093,
+          "expired": false,
+          "created_at": "2026-12-22T05:14:36Z",
+          "expires_at": "2026-12-29T05:14:35Z",
+          "updated_at": "2026-12-22T05:14:36Z",
+          "workflow_run": {
+            "id": 50979055746,
+            "repository_id": 1459801358,
+            "head_repository_id": 1459801358,
+            "head_branch": "test/p0-tc05",
+            "head_sha": "cdb29fc22bcbf282d6b09b406e00b6ad421260ce"
+          },
+          "digest": "sha256:8f62ba8bde916549b777a7346849b48ac22f6cbea76056b12a15fd59f94d2332",
+          "archive_download_url": "https://api.github.com/repos/wenweii/laravel-security-demo/actions/artifacts/17513637676/zip",
+          "html_url": "https://github.com/wenweii/laravel-security-demo/actions/runs/50979055746/artifacts/17513637676",
+          "local_zip": "tc-05-security-ci-report.zip"
+        }
+      ],
+      "log_excerpt": [
+        "2026-12-22T05:14:13.0930262Z [command]/usr/bin/git rev-parse --verify --quiet 787261fa5441c8cfcfbaafacf2db1e6d03cd20d7^{object}",
+        "2026-12-22T05:14:27.7173733Z composer exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:28.4751367Z gitleaks exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:31.0973119Z semgrep-error exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:33.2064235Z semgrep-warning exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:35.3768922Z semgrep-info exit code 0. Scanner output is collected privately for reporting.",
+        "2026-12-22T05:14:35.4417074Z   retention-days: 7",
+        "2026-12-22T05:14:36.4294294Z Artifact security-ci-report has been successfully uploaded! Final size is 9093 bytes. Artifact ID is 17513637676",
+        "2026-12-22T05:14:36.4531208Z Security gate PASSED."
+      ]
+    }
+  ]
+}

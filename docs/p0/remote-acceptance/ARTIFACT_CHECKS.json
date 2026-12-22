@@ -1,0 +1,464 @@
+[
+  {
+    "test": "TC-01",
+    "artifact_id": 17512384736,
+    "zip_sha256_verified": "64c5061af2725bcfa7576ca5b40a784f6dc30fdd50d8b7cf4f054bc3de76250b",
+    "zip_members": [
+      "advisory-verification.json",
+      "composer-safe.json",
+      "execution-and-coverage.json",
+      "findings.json",
+      "gitleaks-safe.json",
+      "security-report.md",
+      "semgrep-safe.json"
+    ],
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "retention_days": 90,
+    "expires_at": "2027-03-22T05:13:21Z",
+    "caller_scanned_sha": "8a23f3532f461029a3b63bd89b1bc8b6a4c33142",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "gate": {
+      "result": "PASS",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "scanner_versions": {
+      "composer": "2.11.4",
+      "gitleaks": "8.30.1",
+      "semgrep-error": "1.182.0",
+      "semgrep-warning": "1.182.0",
+      "semgrep-info": "1.182.0"
+    },
+    "php_version": "8.3.38",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "source_counts": {},
+    "gitHub_annotations_returned": 0,
+    "finding_annotations": []
+  },
+  {
+    "test": "TC-02",
+    "artifact_id": 17514141086,
+    "zip_sha256_verified": "6942dc3545633df2c1a946ce20979d61b9a8435c6a915d6dd58c6373e7f803d9",
+    "zip_members": [
+      "advisory-verification.json",
+      "composer-safe.json",
+      "execution-and-coverage.json",
+      "findings.json",
+      "gitleaks-safe.json",
+      "security-report.md",
+      "semgrep-safe.json"
+    ],
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "retention_days": 90,
+    "expires_at": "2027-03-22T05:13:49Z",
+    "caller_scanned_sha": "7e0b80855d72e2e9add7b78c59d8cc588a203c71",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "gate": {
+      "result": "FAIL",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "failure",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 1,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "scanner_versions": {
+      "composer": "2.11.4",
+      "gitleaks": "8.30.1",
+      "semgrep-error": "1.182.0",
+      "semgrep-warning": "1.182.0",
+      "semgrep-info": "1.182.0"
+    },
+    "php_version": "8.3.38",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 2,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 2,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 2,
+      "total": 2
+    },
+    "source_counts": {
+      "gitleaks": 2
+    },
+    "gitHub_annotations_returned": 5,
+    "finding_annotations": [
+      {
+        "title": "GIT-a04b2c709714ec676ed74101 · security-ci-fake-test-token · 疑似憑證暴露",
+        "path": "TC02_fake_token.txt",
+        "start_line": 2,
+        "end_line": 2,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "確認憑證範圍並撤銷或輪替；清理暴露位置，與維護者評估歷史清理需求。"
+      },
+      {
+        "title": "GIT-a04b2c709714ec676ed74101 · security-ci-fake-test-token · 疑似憑證暴露",
+        "path": "TC02_fake_token.txt",
+        "start_line": 2,
+        "end_line": 2,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "確認憑證範圍並撤銷或輪替；清理暴露位置，與維護者評估歷史清理需求。"
+      }
+    ]
+  },
+  {
+    "test": "TC-03",
+    "artifact_id": 17514271619,
+    "zip_sha256_verified": "51455314129c4701ad2c11861d8e337f22b7222853ed92042c5f05f603f55c99",
+    "zip_members": [
+      "advisory-verification.json",
+      "composer-safe.json",
+      "execution-and-coverage.json",
+      "findings.json",
+      "gitleaks-safe.json",
+      "security-report.md",
+      "semgrep-safe.json"
+    ],
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "retention_days": 90,
+    "expires_at": "2027-03-22T05:13:55Z",
+    "caller_scanned_sha": "1ed4b540e1d2aa54d3ac3ab33400ca266566fed1",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "gate": {
+      "result": "FAIL",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "failure",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 1,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "scanner_versions": {
+      "composer": "2.11.4",
+      "gitleaks": "8.30.1",
+      "semgrep-error": "1.182.0",
+      "semgrep-warning": "1.182.0",
+      "semgrep-info": "1.182.0"
+    },
+    "php_version": "8.3.38",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 1,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 1,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 1,
+      "total": 1
+    },
+    "source_counts": {
+      "semgrep": 1
+    },
+    "gitHub_annotations_returned": 4,
+    "finding_annotations": [
+      {
+        "title": "SEM-33ffb29acadfde7c05d82666 · php-no-eval · 規則命中",
+        "path": "app/semgrep_fail.php",
+        "start_line": 4,
+        "end_line": 4,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以固定允許的操作清單或函式映射處理動態需求；拒絕未知操作。"
+      }
+    ]
+  },
+  {
+    "test": "TC-04",
+    "artifact_id": 17514126025,
+    "zip_sha256_verified": "5fda2eef08cee23c1e844a32ee78bb82ab38216cdcf9e94d2b9d856153f73982",
+    "zip_members": [
+      "advisory-verification.json",
+      "composer-safe.json",
+      "execution-and-coverage.json",
+      "findings.json",
+      "gitleaks-safe.json",
+      "security-report.md",
+      "semgrep-safe.json"
+    ],
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "retention_days": 90,
+    "expires_at": "2027-03-22T05:14:00Z",
+    "caller_scanned_sha": "03f8fe73d1b423e7ade44ab99a9295fbf6afc408",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "gate": {
+      "result": "FAIL",
+      "outcomes": {
+        "composer": "failure",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 1,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "scanner_versions": {
+      "composer": "2.11.4",
+      "gitleaks": "8.30.1",
+      "semgrep-error": "1.182.0",
+      "semgrep-warning": "1.182.0",
+      "semgrep-info": "1.182.0"
+    },
+    "php_version": "8.3.38",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 3,
+        "Medium": 7,
+        "Low": 2,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 12,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 1,
+      "total": 12
+    },
+    "source_counts": {
+      "composer": 12
+    },
+    "gitHub_annotations_returned": 10,
+    "finding_annotations": [
+      {
+        "title": "COM-992b57e471aee636a886a64e · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-6352ae88f7e701e3b1f1a15d · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-632efbdb92d8126d3228726a · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-43a527ee9124488606ffcd41 · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-3e2fe14f31f6ada32cac83d7 · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-0093b91df776bdbb0082dcef · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-fed4566bba30341683bd8702 · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-98acf18b2821fadc3316dba7 · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "title": "COM-8acf22e09a3a0eb9155f4fcd · symfony/http-foundation · 已知套件漏洞",
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "annotation_url": null,
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      }
+    ]
+  },
+  {
+    "test": "TC-05",
+    "artifact_id": 17513637676,
+    "zip_sha256_verified": "8f62ba8bde916549b777a7346849b48ac22f6cbea76056b12a15fd59f94d2332",
+    "zip_members": [
+      "advisory-verification.json",
+      "composer-safe.json",
+      "execution-and-coverage.json",
+      "findings.json",
+      "gitleaks-safe.json",
+      "security-report.md",
+      "semgrep-safe.json"
+    ],
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "retention_days": 7,
+    "expires_at": "2026-12-29T05:14:35Z",
+    "caller_scanned_sha": "589c2c8a8ace7700ea39d606e72e7a422ae300b2",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "gate": {
+      "result": "PASS",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "scanner_versions": {
+      "composer": "2.11.4",
+      "gitleaks": "8.30.1",
+      "semgrep-error": "1.182.0",
+      "semgrep-warning": "1.182.0",
+      "semgrep-info": "1.182.0"
+    },
+    "php_version": "8.3.38",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "source_counts": {},
+    "gitHub_annotations_returned": 0,
+    "finding_annotations": []
+  }
+]
