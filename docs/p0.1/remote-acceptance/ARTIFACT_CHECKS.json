@@ -1,0 +1,394 @@
+[
+  {
+    "case": "TC-01",
+    "run_id": 50998486993,
+    "caller_checkout_sha": "3aaa19e9bc37085b1dac5344757817d35bd03ab6",
+    "gate": {
+      "result": "PASS",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "classified_checks": {
+      "FAIL": 0,
+      "WARNING": 0,
+      "PASS": 4,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 0,
+    "retention_days": 90,
+    "digest": "sha256:17a44631fcb0d900f8468c65166829463193d93e930d167f1aec9ce5c861a00c",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 5993,
+    "full_markdown_reproduced_exactly": true
+  },
+  {
+    "case": "TC-02",
+    "run_id": 50998484699,
+    "caller_checkout_sha": "64820953d5fc7ab0f175f94295013e887baa00bd",
+    "gate": {
+      "result": "FAIL",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "failure",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 1,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 2,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 2,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 2,
+      "total": 2
+    },
+    "classified_checks": {
+      "FAIL": 1,
+      "WARNING": 0,
+      "PASS": 3,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 2,
+    "retention_days": 90,
+    "digest": "sha256:9e7185189054f6e8b47f8099b5032d8f068aff062c3ae3ebf980a40c4b70c47d",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 10126,
+    "full_markdown_reproduced_exactly": true
+  },
+  {
+    "case": "TC-03",
+    "run_id": 50998488581,
+    "caller_checkout_sha": "c08bf067bafb012eff3abe1e4089b859cb6e7c6a",
+    "gate": {
+      "result": "FAIL",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "failure",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 1,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 1,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 1,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 1,
+      "total": 1
+    },
+    "classified_checks": {
+      "FAIL": 1,
+      "WARNING": 0,
+      "PASS": 3,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 1,
+    "retention_days": 90,
+    "digest": "sha256:5ece4e5f31fdc28150fb8d560405ed931bc181c335881989e0ed00c713cf19ef",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 8738,
+    "full_markdown_reproduced_exactly": true
+  },
+  {
+    "case": "TC-04",
+    "run_id": 50998486058,
+    "caller_checkout_sha": "8d97aca229715e36f48eec53008b19e0c7e324cf",
+    "gate": {
+      "result": "FAIL",
+      "outcomes": {
+        "composer": "failure",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 1,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 3,
+        "Medium": 7,
+        "Low": 2,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 12,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 1,
+      "total": 12
+    },
+    "classified_checks": {
+      "FAIL": 1,
+      "WARNING": 0,
+      "PASS": 3,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 9,
+    "retention_days": 90,
+    "digest": "sha256:4168b2f57569c3d88ed414700b6033d5bcb25802832b0e0e8b370f1caf325cdf",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 53250,
+    "full_markdown_reproduced_exactly": true
+  },
+  {
+    "case": "TC-05",
+    "run_id": 50998484710,
+    "caller_checkout_sha": "89b5e9c09ec480bc25282a76ccc36cdb0601ec58",
+    "gate": {
+      "result": "PASS",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "classified_checks": {
+      "FAIL": 0,
+      "WARNING": 0,
+      "PASS": 4,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 0,
+    "retention_days": 7,
+    "digest": "sha256:484641ce260f9c255c03dbc5c14f30075274acb758840d81d4c7c9ee5315a29f",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 5991,
+    "full_markdown_reproduced_exactly": true
+  },
+  {
+    "case": "WARNING",
+    "run_id": 50998486363,
+    "caller_checkout_sha": "3565309025de4ff96716d8adc24bdcd04db1b60e",
+    "gate": {
+      "result": "PASS",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 1,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 1,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 1
+    },
+    "classified_checks": {
+      "FAIL": 0,
+      "WARNING": 1,
+      "PASS": 3,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 1,
+    "retention_days": 90,
+    "digest": "sha256:581aaecb8acec9e51ce7857f3043e88cfbb5b81eaba4be184f3ad1d83a8f3984",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 8897,
+    "full_markdown_reproduced_exactly": true
+  },
+  {
+    "case": "NON-PR",
+    "run_id": 50998777711,
+    "caller_checkout_sha": "6c234e2ee2902ccc4dce4d790fecf9d513025c37",
+    "gate": {
+      "result": "PASS",
+      "outcomes": {
+        "composer": "success",
+        "gitleaks": "success",
+        "semgrep-error": "success",
+        "semgrep-warning": "success"
+      }
+    },
+    "scan_exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "classified_checks": {
+      "FAIL": 0,
+      "WARNING": 0,
+      "PASS": 4,
+      "NOT_APPLICABLE": 0
+    },
+    "finding_annotation_count": 0,
+    "retention_days": 7,
+    "digest": "sha256:6412654d40bdcb62a2c5337a8e8527223f0dd279b5636581a17cee88913b1053",
+    "schema_valid": true,
+    "synthetic_token_absent": true,
+    "summary_bytes": 6244,
+    "full_markdown_reproduced_exactly": true
+  }
+]

@@ -1,0 +1,152 @@
+{
+  "TC-01": {
+    "check_run_id": 157445618511,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 0,
+    "findings": []
+  },
+  "TC-02": {
+    "check_run_id": 157445612169,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 5,
+    "findings": [
+      {
+        "path": "TC02_fake_token.txt",
+        "start_line": 2,
+        "end_line": 2,
+        "annotation_level": "failure",
+        "title": "GIT-a04b2c709714ec676ed74101 · security-ci-fake-test-token · 疑似憑證暴露",
+        "message": "確認憑證範圍並撤銷或輪替；清理暴露位置，與維護者評估歷史清理需求。"
+      },
+      {
+        "path": "TC02_fake_token.txt",
+        "start_line": 2,
+        "end_line": 2,
+        "annotation_level": "failure",
+        "title": "GIT-a04b2c709714ec676ed74101 · security-ci-fake-test-token · 疑似憑證暴露",
+        "message": "確認憑證範圍並撤銷或輪替；清理暴露位置，與維護者評估歷史清理需求。"
+      }
+    ]
+  },
+  "TC-03": {
+    "check_run_id": 157445622786,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 4,
+    "findings": [
+      {
+        "path": "app/semgrep_fail.php",
+        "start_line": 4,
+        "end_line": 4,
+        "annotation_level": "failure",
+        "title": "SEM-33ffb29acadfde7c05d82666 · php-no-eval · 規則命中",
+        "message": "以固定允許的操作清單或函式映射處理動態需求；拒絕未知操作。"
+      }
+    ]
+  },
+  "TC-04": {
+    "check_run_id": 157445615702,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 10,
+    "findings": [
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-992b57e471aee636a886a64e · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-6352ae88f7e701e3b1f1a15d · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-632efbdb92d8126d3228726a · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-43a527ee9124488606ffcd41 · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-3e2fe14f31f6ada32cac83d7 · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-0093b91df776bdbb0082dcef · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-fed4566bba30341683bd8702 · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-98acf18b2821fadc3316dba7 · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      },
+      {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "annotation_level": "failure",
+        "title": "COM-8acf22e09a3a0eb9155f4fcd · symfony/http-foundation · 已知套件漏洞",
+        "message": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。"
+      }
+    ]
+  },
+  "TC-05": {
+    "check_run_id": 157445612404,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 0,
+    "findings": []
+  },
+  "WARNING": {
+    "check_run_id": 157445616346,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 1,
+    "findings": [
+      {
+        "path": "app/warning_advisory.php",
+        "start_line": 4,
+        "end_line": 4,
+        "annotation_level": "warning",
+        "title": "SEM-df90a5a905167bfb73a98300 · php-review-unserialize · 規則命中",
+        "message": "資料交換改用 JSON，驗證欄位、型別與大小，並規劃舊資料遷移。"
+      }
+    ]
+  },
+  "NON-PR": {
+    "check_run_id": 157446576347,
+    "source": "GitHub Check Run annotations API",
+    "returned_annotation_count": 0,
+    "findings": []
+  }
+}

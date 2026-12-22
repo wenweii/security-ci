@@ -6,9 +6,10 @@
 | Repository／分支 | wenweii/security-ci · security-ci-p0 |
 | P0 基準／遠端 PR #5 head | fa6c3bcb9ca5165db22a3e270efe15a3743d2d17 |
 | 本機程式、測試與樣本 SHA | f22932acf72838db15d957eb89213161aec0d1cf |
-| 開發審查 | [中央 PR #5](https://github.com/wenweii/security-ci/pull/5) 開啟，base 為 main，P0.1 尚未 Push |
+| 開發審查 | [中央 PR #5](https://github.com/wenweii/security-ci/pull/5) 開啟，base 為 main。已推送 P0.1 並保留待審查狀態 |
 | 原始參考 | 工作區 MRMP-SETMAP-002-compact-preview.md，SHA-256 b4d11e84054db6345718020e24e7b5245f7c2de6fc142f1193bfe494ba7841c2 |
-| P0.1 本機驗收 | 16 PASS、0 FAIL。新版 GitHub Actions Run 為 **PENDING** |
+| P0.1 本機驗收 | 16 PASS、0 FAIL |
+| P0.1 GitHub Actions 遠端驗收 | **7/7 PASS**（6 個 PR Run 及 1 個手動 Run） · [新版證據索引](docs/p0.1/remote-acceptance/README.md) |
 | 原有 P0 驗收 | [歷史 18/18 與 TC-01～07](VERIFICATION_REPORT.md)、[P0 遠端 Run](docs/p0/remote-acceptance/README.md) |
 
 ## 1. 實際測試
@@ -67,10 +68,24 @@ P0.1 將執行與維護資訊、修正範例及共用證據移入折疊區。新
 
 工作區另有歷史架構導入規劃 PDF。盤點未發現主管成果報告、PPTX 或名為 DEMO_GUIDE.md 的檔案。技術、操作與示範手冊位於獨立目錄，其更新雜湊收錄於中央本機驗收證據。
 
-## 5. P0.1 遠端驗收 · PENDING
+## 5. P0.1 GitHub Actions 遠端驗收 · PASS
 
-待核准推送本次中央與 Demo 測試分支。中央 PR #5 與 Demo PR #10～#14 保留 P0 基準及歷史 Run。
+已獲核准並以快進推送中央及 Demo 測試分支。Demo 的中央 ref 固定至程式 SHA `f22932acf72838db15d957eb89213161aec0d1cf`，Demo 固定版本分支 commit 為 `1f4c256ba174db24a5694543bafd3ab7fe77b6ac`。2026-12-22 已完成七個新版 Run。判定以符合案例期待為準，故預期阻擋的三個 Gate FAIL 屬驗收 PASS。
 
-1. 核准後，在中央執行 `git push git@github-reina-personal:wenweii/security-ci.git security-ci-p0` 更新既有 PR #5。
-2. 在已核准的 Demo 測試分支將 Caller 中央 ref 指向 `f22932acf72838db15d957eb89213161aec0d1cf`，新增驗收 commit 後執行 `git push origin <Demo 測試分支>`。可沿用既有正常、Composer、Semgrep ERROR、Gitleaks 和乾淨素材，另用既有 Semgrep WARNING fixture 與一次非 PR 執行覆蓋 WARNING 及 NOT_APPLICABLE。
-3. 對照新 Run 的 referenced_workflows、中央 checkout 日誌與報告內 SHA。保存 Run、Summary、Artifact ID、Annotations、四個 outcome，並核對 Finding 統計及合併阻擋。將新證據加到 P0.1 目錄。原有驗收保存在 P0 目錄。
+| 場景 | 觀察結果 | GitHub Run |
+| --- | --- | --- |
+| 正常 PASS | 四項 PASS，預設 90 天 Artifact | [50998486993](https://github.com/wenweii/laravel-security-demo/actions/runs/50998486993) |
+| Gitleaks 工作樹及 PR 歷史 | 兩筆 Expected Finding，共 1 項 FAIL，Gate FAIL | [50998484699](https://github.com/wenweii/laravel-security-demo/actions/runs/50998484699) |
+| Semgrep ERROR | 一筆 Finding，檔案行號註解存在，Gate FAIL | [50998488581](https://github.com/wenweii/laravel-security-demo/actions/runs/50998488581) |
+| Composer 阻擋型 Finding | 12 筆 Finding，9 筆 GitHub Finding 註解，Gate FAIL | [50998486058](https://github.com/wenweii/laravel-security-demo/actions/runs/50998486058) |
+| 乾淨回歸及保存期限 | 四項 PASS，Artifact 保留 7 天 | [50998484710](https://github.com/wenweii/laravel-security-demo/actions/runs/50998484710) |
+| Semgrep WARNING | 1 項 WARNING、3 項 PASS、1 筆 Finding，Gate PASS | [50998486363](https://github.com/wenweii/laravel-security-demo/actions/runs/50998486363) |
+| 非 PR 子檢查不適用 | 手動 Run 的 Gitleaks PR History 標為不適用，主要檢查 4 PASS | [50998777711](https://github.com/wenweii/laravel-security-demo/actions/runs/50998777711) |
+
+七次執行均核對 referenced_workflows、中央 checkout 日誌、Caller checkout SHA、Summary 顯示及可適用的 Annotations。成功與阻擋 Run 都取得有效 Artifact ID 與 ZIP。逐份驗證 ZIP digest、Finding JSON Schema 及安全遮蔽，並以同版 Renderer 逐位元組重現七份 Artifact 中的完整 Markdown。實際 GitHub Summary 畫面與從 Artifact 重現的 Summary 均已分別記錄。
+
+PR #11 的新版 [Required Check](https://github.com/wenweii/laravel-security-demo/actions/runs/50998484699/job/157445612169?pr=11) 失敗，GitHub 顯示停用合併；PR API 為 blocked。中央 PR #5 及 Demo #10～#14 保留。Demo main 的 SHA、protected 狀態及 Required Check 在執行前後一致。
+
+以既有 PR 的 synchronize 與手動 dispatch 觸發，透過 GitHub Run、Jobs、Artifact、Check Annotations、PR 與 Branch API 取證。ZIP 以 SHA-256 和 GitHub digest 比對，Summary 以 GitHub 頁面檢視並用實際 Artifact 原料、Run ID 及 Artifact ID 重現。[遠端證據索引](docs/p0.1/remote-acceptance/README.md) · [Run 和保護證據](docs/p0.1/remote-acceptance/RUN_EVIDENCE.json) · [Annotations](docs/p0.1/remote-acceptance/ANNOTATIONS.json) · [Artifact 查核](docs/p0.1/remote-acceptance/ARTIFACT_CHECKS.json)
+
+執行逾時、損壞或缺少 JSON、容量超限仍以本機模擬證據驗收。這些情境沒有在本次 GitHub 測試分支額外製造錯誤。
