@@ -50,18 +50,25 @@ def read_public(url, remaining):
     try:
         result = subprocess.run(
             ["curl", "-q", "--silent", "--fail", "--proto", "=https", "--connect-timeout", "2",
-             "--max-time", str(remaining), "--max-filesize", "524288", url],
+             "--max-time", str(remaining), "--max-filesize", "524288",
+             "--write-out", "\n%{http_code}", url],
             capture_output=True, timeout=remaining + 0.5, check=False,
         )
     except subprocess.TimeoutExpired:
         return None, "Timeout"
     except OSError:
         return None, "curl 無法啟動"
+    body, _, http_status = result.stdout.rpartition(b"\n")
+    if re.fullmatch(rb"[45][0-9]{2}", http_status):
+        return None, f"HTTP {http_status.decode()}"
     if result.returncode:
         return None, {6: "DNS 解析失敗", 7: "連線失敗", 22: "HTTP 錯誤",
-                      28: "Timeout", 35: "TLS 交握失敗", 60: "TLS 憑證驗證失敗", 63: "回應超出上限"}.get(result.returncode, "網路或 TLS 錯誤")
+                      28: "Timeout", 35: "TLS 交握失敗", 56: "傳輸中斷", 60: "TLS 憑證驗證失敗",
+                      63: "回應超出上限"}.get(result.returncode, f"curl exit {result.returncode}")
+    if not re.fullmatch(rb"2[0-9]{2}", http_status):
+        return None, "未取得有效 HTTPS 2xx 回應"
     try:
-        return json.loads(result.stdout), None
+        return json.loads(body), None
     except ValueError:
         return None, "回應 JSON 無法解析"
 
@@ -83,7 +90,7 @@ class Verification:
             reason = "超出查核預算"
             for _ in range(2):
                 budget = self.deadline - time.monotonic()
-                if budget < 1 or len(self.cache) >= 12:
+                if budget < 1 or len(self.cache) >= 24:
                     break
                 attempts += 1
                 data, reason = self.fetch(url, round(min(budget, 3), 2))
