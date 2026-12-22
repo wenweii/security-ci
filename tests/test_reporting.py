@@ -198,7 +198,7 @@ class ReportTest(unittest.TestCase):
         self.assertIn("筆未顯示", short)
         self.assertIn("actions/runs/101", short)
         self.assertIn("<details>", short)
-        self.assertEqual(full.count("### [SEM-"), 521)
+        self.assertEqual(full.count("#### [SEM-"), 521)
         self.assertNotIn("<script>", full)
         self.assertNotIn("::error::bad", full)
         self.assertEqual(result["gate"]["result"], "PASS")

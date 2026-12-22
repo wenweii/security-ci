@@ -1,0 +1,21 @@
+test_capacity_preserves_count_and_prioritizes_runtime_and_blockers (test_compact.CompactTest.test_capacity_preserves_count_and_prioritizes_runtime_and_blockers) ... ok
+test_clean_and_confirmed_non_pr_subcheck_only (test_compact.CompactTest.test_clean_and_confirmed_non_pr_subcheck_only) ... ok
+test_cli_after_upload_uses_real_id_in_summary_only (test_compact.CompactTest.test_cli_after_upload_uses_real_id_in_summary_only) ... ok
+test_compose_warning_failure_mixed_and_actionable_fields (test_compact.CompactTest.test_compose_warning_failure_mixed_and_actionable_fields) ... ok
+test_known_issue_lookup_distinguishes_no_match_and_failure (test_compact.CompactTest.test_known_issue_lookup_distinguishes_no_match_and_failure) ... ok
+test_missing_corrupted_and_incomplete_success_keep_gate (test_compact.CompactTest.test_missing_corrupted_and_incomplete_success_keep_gate) ... ok
+test_replay_five_p0_artifacts_json_schema_and_annotation_compatibility (test_compact.CompactTest.test_replay_five_p0_artifacts_json_schema_and_annotation_compatibility) ... ok
+test_secret_paths_approval_evidence_and_escaping (test_compact.CompactTest.test_secret_paths_approval_evidence_and_escaping) ... ok
+test_warning_error_info_and_execution_failures (test_compact.CompactTest.test_warning_error_info_and_execution_failures) ... ok
+test_composer_classification_and_dependency_locations (test_reporting.ReportTest.test_composer_classification_and_dependency_locations) ... ok
+test_gate_truth_table_uses_original_shell (test_reporting.ReportTest.test_gate_truth_table_uses_original_shell) ... ok
+test_public_sources_are_bounded_and_reconciled (test_reporting.ReportTest.test_public_sources_are_bounded_and_reconciled) ... ok
+test_schema_and_invalid_merge_base (test_reporting.ReportTest.test_schema_and_invalid_merge_base) ... ok
+test_secret_coverage_status_and_safe_publication (test_reporting.ReportTest.test_secret_coverage_status_and_safe_publication) ... ok
+test_semgrep_all_rules_and_missing_coverage (test_reporting.ReportTest.test_semgrep_all_rules_and_missing_coverage) ... ok
+test_summary_overflow_keeps_full_evidence (test_reporting.ReportTest.test_summary_overflow_keeps_full_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 1.311s
+
+OK

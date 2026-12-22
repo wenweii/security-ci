@@ -124,7 +124,7 @@ runs:
         SEMGREP_INFO_RESULT: ${{ steps.semgrep_info.outcome }}
         ARTIFACT_RETENTION_REQUESTED: ${{ inputs.artifact-retention-days }}
         ARTIFACT_RETENTION: ${{ steps.evidence.outputs.days }}
-      run: python3 "$REPORTING/report.py" "$RAW" "$PUBLISHED"
+      run: python3 "$REPORTING/report.py" "$RAW" "$PUBLISHED" --defer-summary
 
     - name: Upload safe security reports
       id: upload
@@ -136,6 +136,18 @@ runs:
         path: ${{ steps.evidence.outputs.published }}/
         if-no-files-found: error
         retention-days: ${{ steps.evidence.outputs.days }}
+
+    - name: Publish compact security summary
+      if: ${{ always() && steps.report.outcome == 'success' }}
+      continue-on-error: true
+      shell: bash
+      env:
+        REPORTING: ${{ github.action_path }}/reporting
+        RAW: ${{ steps.evidence.outputs.raw }}
+        PUBLISHED: ${{ steps.evidence.outputs.published }}
+        SUMMARY_ARTIFACT_ID: ${{ steps.upload.outputs.artifact-id }}
+        SUMMARY_ARTIFACT_OUTCOME: ${{ steps.upload.outcome }}
+      run: python3 "$REPORTING/report.py" "$RAW" "$PUBLISHED" --summary-only
 
     - name: Final Security Gate
       if: always()

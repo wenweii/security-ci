@@ -1,0 +1,4 @@
+PASS P0 Gate shell, scan steps, Artifact uploader, Annotation implementation, rules, config, history, and Demo tree
+PASS Composite YAML: new post-upload Summary consumes the real artifact-id and preserves original Gate step
+Compact Preview SHA-256 b4d11e84054db6345718020e24e7b5245f7c2de6fc142f1193bfe494ba7841c2
+PASS Exact reproduction of the before/after and complete-report samples from one retained P0 scan

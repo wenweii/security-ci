@@ -1,0 +1,21 @@
+{
+  "source": "docs/p0/samples/TC-03/findings.json",
+  "source_sha256": "dddb90506ef4265f5c72c256b276afa5bf1db468f93a8d80b4705c61871c0e69",
+  "gate": "FAIL",
+  "finding_id": "SEM-33ffb29acadfde7c05d82666",
+  "old": {
+    "bytes": 5133,
+    "visible_lines": 73,
+    "sha256": "d8de9e5280fbf3dd05f750124d6c0bff6ac338415510b8ccecbdcd7934ca033d"
+  },
+  "compact": {
+    "bytes": 8781,
+    "visible_lines": 42,
+    "sha256": "e308d77c73150db649404e3d19e55856018154449fad3914fd9c8cd7d075f137"
+  },
+  "complete_report": {
+    "bytes": 17879,
+    "visible_lines": 42,
+    "sha256": "5da2d519c34dfd42a769a8a6b13e8cc1feffccb2e3389632d27b430c91be30b3"
+  }
+}
