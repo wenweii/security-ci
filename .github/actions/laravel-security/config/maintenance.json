@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0",
+  "policy_date": "2026-12-22",
+  "unknown_reason": "尚未確認。交由維護負責人查核並更新，日期以 YYYY-MM-DD 或 ISO 8601 記載。",
+  "schedule": [
+    ["Composer Audit", "每次 PR、main push、每日"],
+    ["Semgrep", "每次 PR、main push；每日完整掃描亦包含"],
+    ["完整資安掃描", "每日 21:23 UTC（台北次日 05:23），涵蓋每週完整掃描"],
+    ["套件版本及 EOL", "每月"],
+    ["CI 工具及規則", "每月"],
+    ["報告與誤判", "每月"],
+    ["資安政策", "每季"],
+    ["重大漏洞", "發現後立即評估"]
+  ],
+  "record_defaults": {
+    "latest_version": null,
+    "official_support_end": null,
+    "last_maintenance": null,
+    "next_maintenance": null,
+    "owner": null,
+    "checked_date": null,
+    "first_found": null,
+    "last_confirmed": null,
+    "remediation_due": null,
+    "remediated_date": null
+  },
+  "records": [
+    {"name": "PHP", "current_version": "8.3", "reference": "https://www.php.net/supported-versions.php"},
+    {"name": "Composer", "current_version": "v2", "reference": "https://getcomposer.org/download/"},
+    {"name": "Python", "current_version": "3.12", "reference": "https://devguide.python.org/versions/"},
+    {"name": "Semgrep", "current_version": "1.182.0", "reference": "https://github.com/semgrep/semgrep/releases"},
+    {"name": "Gitleaks", "current_version": "8.30.1", "reference": "https://github.com/gitleaks/gitleaks/releases"},
+    {"name": "Laravel Demo／鎖定套件", "current_version": null, "reference": "https://getcomposer.org/doc/03-cli.md#audit"}
+  ]
+}

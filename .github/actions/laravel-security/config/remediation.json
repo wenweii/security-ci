@@ -1,0 +1,52 @@
+{
+  "php-no-eval": {
+    "message": "Avoid eval(): executing dynamically built PHP code is dangerous.", "cwe": "CWE-95", "owasp": "A03:2021 Injection", "risk": "High", "confidence": "High",
+    "description": "eval 將字串解讀為 PHP。若外部輸入能影響該字串，風險升高。",
+    "impact": "PHP 程序可能執行超出預期的操作。",
+    "recommendation": "以固定允許的操作清單或函式映射處理動態需求；拒絕未知操作。",
+    "before": "eval(/* 既有運算式 */);",
+    "after": "$operation = $operations[$key] ?? throw new InvalidArgumentException();\n$result = $operation($input);",
+    "verification": "測試允許及未知操作；確認未知操作無副作用，並重新執行 Semgrep。",
+    "references": ["https://www.php.net/manual/en/function.eval.php", "https://cwe.mitre.org/data/definitions/95.html"]
+  },
+  "php-no-disabled-tls-verify": {
+    "message": "TLS peer verification must not be disabled.", "cwe": "CWE-295", "owasp": "A02:2021 Cryptographic Failures", "risk": "High", "confidence": "High",
+    "description": "略過憑證鏈或主機名稱驗證會降低用戶端對遠端身分的信任。",
+    "impact": "用戶端可能將敏感資訊傳送給未經驗證的服務。",
+    "recommendation": "啟用 peer 與 hostname 驗證；若需私有 CA，部署受信任的 CA 憑證包。",
+    "before": "curl_setopt(/* 既有停用驗證的設定 */);",
+    "after": "curl_setopt($curl, CURLOPT_SSL_VERIFYPEER, true);\ncurl_setopt($curl, CURLOPT_SSL_VERIFYHOST, 2);",
+    "verification": "驗證可信端點成功，且不受信任的憑證與錯誤主機名稱均被拒絕。",
+    "references": ["https://www.php.net/manual/en/function.curl-setopt.php", "https://cwe.mitre.org/data/definitions/295.html"]
+  },
+  "laravel-no-unprepared-sql": {
+    "message": "Prefer parameter binding over DB::unprepared() for SQL queries.", "cwe": "CWE-89", "owasp": "A03:2021 Injection", "risk": "High", "confidence": "Medium",
+    "description": "DB::unprepared 不提供參數繫結。若資料混入 SQL 指令，風險升高。",
+    "impact": "資料庫操作可能超出應用程式原本的讀寫範圍。",
+    "recommendation": "使用 Laravel Query Builder 或固定 SQL 搭配參數繫結；欄位等識別字用允許清單。",
+    "before": "DB::unprepared(/* 既有 SQL */);",
+    "after": "DB::table('users')->where('id', $id)->update(['active' => true]);",
+    "verification": "用一般與不合法輸入測試查詢範圍、資料型別和更新筆數。",
+    "references": ["https://laravel.com/docs/12.x/database", "https://cwe.mitre.org/data/definitions/89.html"]
+  },
+  "php-review-unserialize": {
+    "message": "Review unserialize(): untrusted data can lead to object injection.", "cwe": "CWE-502", "owasp": "A08:2021 Software and Data Integrity Failures", "risk": "Medium", "confidence": "Medium",
+    "description": "PHP 反序列化可能建立物件。優先釐清資料來源與應用程式需要的格式。",
+    "impact": "若資料可受外部影響，可能觸發非預期的物件行為。",
+    "recommendation": "資料交換改用 JSON，驗證欄位、型別與大小，並規劃舊資料遷移。",
+    "before": "unserialize(/* 既有序列化資料 */);",
+    "after": "$record = json_decode($payload, true, 32, JSON_THROW_ON_ERROR);\nvalidateRecord($record);",
+    "verification": "測試既有資料遷移、無效 JSON、超大輸入及缺漏欄位。",
+    "references": ["https://www.php.net/manual/en/function.unserialize.php", "https://cwe.mitre.org/data/definitions/502.html"]
+  },
+  "php-review-shell-exec": {
+    "message": "Review shell_exec() and ensure all external input is controlled.", "cwe": "CWE-78", "owasp": "A03:2021 Injection", "risk": "Medium", "confidence": "Medium",
+    "description": "shell_exec 由 shell 解讀命令字串。需確認輸入、執行身分與允許操作。",
+    "impact": "若命令受外部資料影響，程序可能執行超出預期的操作。",
+    "recommendation": "優先使用 PHP 函式或程式庫；若必須開啟程序，使用不經 shell 的引數陣列與允許清單。",
+    "before": "shell_exec(/* 既有 shell 操作 */);",
+    "after": "$archive = new ZipArchive();\nif ($archive->open($trustedArchivePath) !== true) {\n    throw new RuntimeException('Cannot open archive');\n}",
+    "verification": "驗證合法檔案可處理、拒絕無效路徑，並確認無 shell 程序被啟動。",
+    "references": ["https://www.php.net/manual/en/function.proc-open.php", "https://cwe.mitre.org/data/definitions/78.html"]
+  }
+}

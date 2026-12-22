@@ -1,0 +1,188 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Security CI P0 Findings",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "run",
+    "gate",
+    "scans",
+    "findings",
+    "maintenance",
+    "verification",
+    "counts"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "run": {
+      "type": "object"
+    },
+    "gate": {
+      "type": "object"
+    },
+    "scans": {
+      "type": "object"
+    },
+    "maintenance": {
+      "type": "object"
+    },
+    "counts": {
+      "type": "object"
+    },
+    "verification": {
+      "type": "array"
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "scanner",
+          "finding_type",
+          "original_severity",
+          "risk_level",
+          "confidence",
+          "title",
+          "location",
+          "original_message",
+          "description",
+          "impact",
+          "recommendation",
+          "verification",
+          "references",
+          "status",
+          "expected_finding",
+          "scan_metadata"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^(COM|SEM|GIT)-[0-9a-f]{24}$"
+          },
+          "scanner": {
+            "enum": [
+              "composer",
+              "semgrep",
+              "gitleaks"
+            ]
+          },
+          "finding_type": {
+            "type": "string",
+            "minLength": 1
+          },
+          "original_severity": {
+            "type": "string",
+            "minLength": 1
+          },
+          "risk_level": {
+            "enum": [
+              "Critical",
+              "High",
+              "Medium",
+              "Low",
+              "Informational",
+              "Unknown"
+            ]
+          },
+          "confidence": {
+            "type": "string",
+            "minLength": 1
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1
+          },
+          "location": {
+            "type": "object",
+            "required": [
+              "path",
+              "start_line",
+              "end_line",
+              "reason"
+            ],
+            "properties": {
+              "path": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "start_line": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "end_line": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 1
+              },
+              "reason": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          },
+          "original_message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": {
+            "type": "string",
+            "minLength": 1
+          },
+          "impact": {
+            "type": "string",
+            "minLength": 1
+          },
+          "recommendation": {
+            "type": "string",
+            "minLength": 1
+          },
+          "verification": {
+            "type": "string",
+            "minLength": 1
+          },
+          "references": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "uri"
+            }
+          },
+          "status": {
+            "enum": [
+              "New",
+              "Triage",
+              "Confirmed",
+              "In Progress",
+              "Fixed",
+              "False Positive",
+              "Accepted Risk"
+            ]
+          },
+          "expected_finding": {
+            "type": "boolean"
+          },
+          "scan_metadata": {
+            "type": "object",
+            "required": [
+              "source",
+              "exit_code",
+              "blocking"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

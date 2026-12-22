@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "findings": {},
+  "expected": [
+    {"repository": "wenweii/laravel-security-demo", "scanner": "gitleaks", "rule": "security-ci-fake-test-token"},
+    {"repository": "wenweii/laravel-security-demo", "scanner": "semgrep", "rule": "php-no-eval", "path": "app/semgrep_fail.php"},
+    {"repository": "wenweii/laravel-security-demo", "scanner": "semgrep", "rule": "php-no-eval", "path": "app/live_demo_02.php"},
+    {"repository": "wenweii/laravel-security-demo", "scanner": "composer", "package": "symfony/http-foundation", "version": "v5.4.0", "identifier": "CVE-2024-50345"}
+  ]
+}

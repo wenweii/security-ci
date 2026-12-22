@@ -1,9 +1,39 @@
 name: Central Laravel Security Baseline
-# Rules and scripts live in this central action, not the target repository.
 description: Composer audit, Gitleaks and Semgrep for Laravel repositories
+inputs:
+  scan-directory:
+    description: Caller repository checkout directory
+    default: '.'
+  artifact-retention-days:
+    description: Requested retention for reports in days
+    default: '90'
 runs:
   using: composite
   steps:
+    - name: Initialize security evidence directories
+      id: evidence
+      shell: bash
+      env:
+        RETENTION: ${{ inputs.artifact-retention-days }}
+      run: |
+        set -euo pipefail
+        umask 077
+        raw="$(mktemp -d "$RUNNER_TEMP/security-ci-raw.XXXXXXXX")"
+        published="$(mktemp -d "$RUNNER_TEMP/security-ci-report.XXXXXXXX")"
+        {
+          printf 'raw=%s\npublished=%s\n' "$raw" "$published"
+          days=90
+          if [[ "$RETENTION" =~ ^[1-9][0-9]?$ && "$RETENTION" -le 90 ]]; then
+            days="$RETENTION"
+          else
+            echo '::warning::Invalid security report retention. Reverting to 90 days.' >&2
+          fi
+          if [[ "${GITHUB_RETENTION_DAYS:-}" =~ ^[1-9][0-9]{0,2}$ && "$GITHUB_RETENTION_DAYS" -lt "$days" ]]; then
+            days="$GITHUB_RETENTION_DAYS"
+          fi
+          printf 'days=%s\n' "$days"
+        } >> "$GITHUB_OUTPUT"
+
     - name: Setup PHP / Composer
       uses: shivammathur/setup-php@v2
       with:
@@ -29,50 +59,83 @@ runs:
     - name: Composer Audit (blocking)
       id: composer_audit
       shell: bash
+      working-directory: ${{ inputs.scan-directory }}
       continue-on-error: true
-      run: |
-        set -euo pipefail
-        test -f composer.json || { echo '::error::composer.json missing'; exit 1; }
-        test -f composer.lock || { echo '::error::composer.lock missing'; exit 1; }
-        composer audit --locked --abandoned=report --no-interaction
+      env:
+        REPORTING: ${{ github.action_path }}/reporting
+        RAW: ${{ steps.evidence.outputs.raw }}
+      run: python "$REPORTING/capture.py" composer "$RAW"
 
     - name: Gitleaks (working tree and PR commits; blocking)
       id: gitleaks
       shell: bash
+      working-directory: ${{ inputs.scan-directory }}
       continue-on-error: true
       env:
-        SECURITY_ACTION_ROOT: ${{ github.action_path }}
-        GITLEAKS_CONFIG: ${{ github.action_path }}/config/gitleaks.toml
+        REPORTING: ${{ github.action_path }}/reporting
         PR_BASE_REF: ${{ github.base_ref }}
-      run: bash "$SECURITY_ACTION_ROOT/scripts/scan-gitleaks.sh"
+        RAW: ${{ steps.evidence.outputs.raw }}
+      run: python "$REPORTING/capture.py" gitleaks "$RAW"
 
     - name: Semgrep ERROR (blocking)
       id: semgrep_error
       shell: bash
+      working-directory: ${{ inputs.scan-directory }}
       continue-on-error: true
       env:
-        SECURITY_ACTION_ROOT: ${{ github.action_path }}
-      run: |
-        set -euo pipefail
-        semgrep scan --config "$SECURITY_ACTION_ROOT/config/laravel-security.yml" \
-          --severity ERROR --error --strict --metrics=off \
-          --exclude vendor --exclude node_modules --exclude coverage \
-          --exclude public/build --exclude storage/framework \
-          --exclude storage/logs --exclude bootstrap/cache .
+        REPORTING: ${{ github.action_path }}/reporting
+        RAW: ${{ steps.evidence.outputs.raw }}
+      run: python "$REPORTING/capture.py" semgrep-error "$RAW"
 
     - name: Semgrep WARNING (advisory findings)
       id: semgrep_warning
       shell: bash
+      working-directory: ${{ inputs.scan-directory }}
       continue-on-error: true
       env:
-        SECURITY_ACTION_ROOT: ${{ github.action_path }}
-      run: |
-        set -euo pipefail
-        semgrep scan --config "$SECURITY_ACTION_ROOT/config/laravel-security.yml" \
-          --severity WARNING --strict --metrics=off \
-          --exclude vendor --exclude node_modules --exclude coverage \
-          --exclude public/build --exclude storage/framework \
-          --exclude storage/logs --exclude bootstrap/cache .
+        REPORTING: ${{ github.action_path }}/reporting
+        RAW: ${{ steps.evidence.outputs.raw }}
+      run: python "$REPORTING/capture.py" semgrep-warning "$RAW"
+
+    - name: Semgrep INFO (report only)
+      id: semgrep_info
+      shell: bash
+      working-directory: ${{ inputs.scan-directory }}
+      continue-on-error: true
+      env:
+        REPORTING: ${{ github.action_path }}/reporting
+        RAW: ${{ steps.evidence.outputs.raw }}
+      run: python "$REPORTING/capture.py" semgrep-info "$RAW"
+
+    - name: Generate security summary and evidence
+      id: report
+      if: ${{ always() && steps.evidence.outcome == 'success' }}
+      shell: bash
+      working-directory: ${{ inputs.scan-directory }}
+      continue-on-error: true
+      env:
+        REPORTING: ${{ github.action_path }}/reporting
+        RAW: ${{ steps.evidence.outputs.raw }}
+        PUBLISHED: ${{ steps.evidence.outputs.published }}
+        COMPOSER_RESULT: ${{ steps.composer_audit.outcome }}
+        GITLEAKS_RESULT: ${{ steps.gitleaks.outcome }}
+        SEMGREP_ERROR_RESULT: ${{ steps.semgrep_error.outcome }}
+        SEMGREP_WARNING_RESULT: ${{ steps.semgrep_warning.outcome }}
+        SEMGREP_INFO_RESULT: ${{ steps.semgrep_info.outcome }}
+        ARTIFACT_RETENTION_REQUESTED: ${{ inputs.artifact-retention-days }}
+        ARTIFACT_RETENTION: ${{ steps.evidence.outputs.days }}
+      run: python3 "$REPORTING/report.py" "$RAW" "$PUBLISHED"
+
+    - name: Upload safe security reports
+      id: upload
+      if: ${{ always() && steps.evidence.outcome == 'success' }}
+      continue-on-error: true
+      uses: actions/upload-artifact@v7
+      with:
+        name: security-ci-report
+        path: ${{ steps.evidence.outputs.published }}/
+        if-no-files-found: error
+        retention-days: ${{ steps.evidence.outputs.days }}
 
     - name: Final Security Gate
       if: always()
@@ -82,19 +145,33 @@ runs:
         GITLEAKS_RESULT: ${{ steps.gitleaks.outcome }}
         SEMGREP_ERROR_RESULT: ${{ steps.semgrep_error.outcome }}
         SEMGREP_WARNING_RESULT: ${{ steps.semgrep_warning.outcome }}
+        REPORT_RESULT: ${{ steps.report.outcome }}
+        ARTIFACT_RESULT: ${{ steps.upload.outcome }}
       run: |
         set -euo pipefail
-        {
-          echo '## Central Laravel Security CI'
-          echo '| Scanner | Result | Policy |'
-          echo '| --- | --- | --- |'
-          echo "| Composer Audit | ${COMPOSER_RESULT:-missing} | Blocking |"
-          echo "| Gitleaks | ${GITLEAKS_RESULT:-missing} | Blocking |"
-          echo "| Semgrep ERROR | ${SEMGREP_ERROR_RESULT:-missing} | Blocking |"
-          echo "| Semgrep WARNING | ${SEMGREP_WARNING_RESULT:-missing} | Findings advisory; runtime errors must be reviewed |"
-        } >> "$GITHUB_STEP_SUMMARY"
+        # Report transport is recorded separately from the four scanner outcomes.
+        if [[ "$REPORT_RESULT" != success || "$ARTIFACT_RESULT" != success ]]; then
+          echo '::warning::Security report generation or upload did not complete.'
+          {
+            printf '## 安全報告產出狀態\n\n'
+            printf '| 報告 | Artifact |\n| --- | --- |\n| %s | %s |\n\n' "${REPORT_RESULT:-missing}" "${ARTIFACT_RESULT:-missing}"
+            printf '| Composer | Gitleaks | Semgrep ERROR | Semgrep WARNING |\n| --- | --- | --- | --- |\n| %s | %s | %s | %s |\n' \
+              "${COMPOSER_RESULT:-missing}" "${GITLEAKS_RESULT:-missing}" "${SEMGREP_ERROR_RESULT:-missing}" "${SEMGREP_WARNING_RESULT:-missing}"
+          } >> "$GITHUB_STEP_SUMMARY" || echo '::warning::Fallback job summary unavailable.'
+        fi
         if [[ "$COMPOSER_RESULT" != success || "$GITLEAKS_RESULT" != success || "$SEMGREP_ERROR_RESULT" != success || "$SEMGREP_WARNING_RESULT" != success ]]; then
-          echo '::error::Security gate did not pass. Review scan outputs.'
+          echo '::error::Security gate did not pass. Review the security summary and available evidence.'
           exit 1
         fi
         echo 'Security gate PASSED.'
+
+    - name: Remove private scan output
+      if: ${{ always() && steps.evidence.outcome == 'success' }}
+      continue-on-error: true
+      shell: bash
+      env:
+        RAW: ${{ steps.evidence.outputs.raw }}
+      run: |
+        case "$RAW" in
+          "$RUNNER_TEMP"/security-ci-raw.*) rm -rf -- "$RAW" ;;
+        esac
