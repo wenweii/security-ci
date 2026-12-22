@@ -1,0 +1,9 @@
+技術手冊｜2 頁｜2 表｜2 可點擊超連結｜Noto Sans TC / Menlo
+11b62166cc4aced58a14906078e7bf326a8a418586f1100d22d8507b413278a8 Laravel_Security_CI_技術手冊.md
+d8fb17d4b64b9223372369b0bb20aba856b2a2e7cb4a557963e18e2c2400855a Laravel_Security_CI_技術手冊.docx
+b6d9e9fad845178ccb76f79870ff8bcf71a222407545a40124ad816a80c35e44 Laravel_Security_CI_技術手冊.pdf
+操作手冊｜2 頁｜1 表｜2 可點擊超連結｜Noto Sans TC / Menlo
+c0cb2c88bb677ed7fad3c7074cfad312d99e7f98c64264aaf706ec4975e4943c Laravel_Security_CI_操作手冊.md
+ce05900418feb6c6038b047128bd8c4db273b388a7f7fa614e6e38657052f1e1 Laravel_Security_CI_操作手冊.docx
+5ea99b62dbd4813f95a331ccadf5220c2e807bb7581ad7f49516315955aa80a9 Laravel_Security_CI_操作手冊.pdf
+逐頁檢查：4 頁。中文、表格、程式碼、連結、頁尾正常。

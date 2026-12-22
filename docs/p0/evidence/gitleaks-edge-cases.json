@@ -1,0 +1,17 @@
+{
+  "no-pr": {
+    "exit_code": 0,
+    "history_state": "not-applicable",
+    "passed": true
+  },
+  "unresolved-ref": {
+    "exit_code": 1,
+    "history_state": "unresolved-ref",
+    "passed": true
+  },
+  "unrelated": {
+    "exit_code": 2,
+    "history_state": "unresolved-merge-base",
+    "passed": true
+  }
+}

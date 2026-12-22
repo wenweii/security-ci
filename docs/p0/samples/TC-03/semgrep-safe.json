@@ -1,0 +1,146 @@
+{
+  "scanner": "semgrep",
+  "scans": {
+    "semgrep-error": {
+      "source": "semgrep-error",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:52+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-22T05:05:53+00:00",
+      "duration_seconds": 1.238,
+      "stderr_bytes": 2067,
+      "outcome": "failure",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php",
+          "app/semgrep_fail.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 2,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-warning": {
+      "source": "semgrep-warning",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:53+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:54+00:00",
+      "duration_seconds": 1.246,
+      "stderr_bytes": 1942,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php",
+          "app/semgrep_fail.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 2,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-info": {
+      "source": "semgrep-info",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:54+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:55+00:00",
+      "duration_seconds": 1.246,
+      "stderr_bytes": 533,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 0,
+        "withheld_scanned_count": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "SEM-33ffb29acadfde7c05d82666",
+      "scanner": "semgrep",
+      "finding_type": "rule_match",
+      "original_severity": "ERROR",
+      "risk_level": "High",
+      "confidence": "High",
+      "title": "php-no-eval · 規則命中",
+      "location": {
+        "path": "app/semgrep_fail.php",
+        "start_line": 4,
+        "end_line": 4,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Avoid eval(): executing dynamically built PHP code is dangerous.",
+      "description": "eval 將字串解讀為 PHP。若外部輸入能影響該字串，風險升高。",
+      "impact": "PHP 程序可能執行超出預期的操作。",
+      "recommendation": "以固定允許的操作清單或函式映射處理動態需求；拒絕未知操作。",
+      "verification": "測試允許及未知操作；確認未知操作無副作用，並重新執行 Semgrep。",
+      "references": [
+        "https://www.php.net/manual/en/function.eval.php",
+        "https://cwe.mitre.org/data/definitions/95.html"
+      ],
+      "status": "New",
+      "expected_finding": true,
+      "scan_metadata": {
+        "source": "semgrep-error",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "rule": "php-no-eval",
+      "original_rule_id": "Users.reina.Desktop.Projects.SecurityCI.security-ci.security-ci..github.actions.laravel-security.config.php-no-eval",
+      "cwe": "CWE-95",
+      "owasp": "A03:2021 Injection",
+      "snippet": "N/A（來源片段可能含機密，已整段遮蔽）",
+      "before": "eval(/* 既有運算式 */);",
+      "after": "$operation = $operations[$key] ?? throw new InvalidArgumentException();\n$result = $operation($input);"
+    }
+  ]
+}

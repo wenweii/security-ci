@@ -1,0 +1,103 @@
+{
+  "scanner": "semgrep",
+  "scans": {
+    "semgrep-error": {
+      "source": "semgrep-error",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:46+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:47+00:00",
+      "duration_seconds": 1.24,
+      "stderr_bytes": 2066,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 1,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-warning": {
+      "source": "semgrep-warning",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:47+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:48+00:00",
+      "duration_seconds": 1.228,
+      "stderr_bytes": 1940,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 1,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-info": {
+      "source": "semgrep-info",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:48+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:50+00:00",
+      "duration_seconds": 1.216,
+      "stderr_bytes": 533,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 0,
+        "withheld_scanned_count": 0
+      }
+    }
+  },
+  "findings": []
+}

@@ -1,0 +1,1413 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "repository": "wenweii/laravel-security-demo",
+    "branch": "test/TC-04",
+    "caller_sha": "fa3822918677de21d3dc5a1643e45af786fe3ee4",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "event": "pull_request",
+    "run_id": null,
+    "run_attempt": null,
+    "generated_at": "2026-12-22T05:06:01+00:00",
+    "artifact_retention_requested": "90",
+    "artifact_retention_effective": "90",
+    "platform_retention_setting": null,
+    "started_at": "2026-12-22T05:05:55+00:00",
+    "finished_at": "2026-12-22T05:06:01+00:00",
+    "elapsed_seconds": 6.0
+  },
+  "gate": {
+    "result": "FAIL",
+    "outcomes": {
+      "composer": "failure",
+      "gitleaks": "success",
+      "semgrep-error": "success",
+      "semgrep-warning": "success"
+    }
+  },
+  "scans": {
+    "composer": {
+      "source": "composer",
+      "version": "2.10.3",
+      "started_at": "2026-12-22T05:05:55+00:00",
+      "php_version": "8.5.12",
+      "exit_code": 1,
+      "finished_at": "2026-12-22T05:05:57+00:00",
+      "duration_seconds": 1.289,
+      "stderr_bytes": 0,
+      "outcome": "failure",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "integrity": "Complete",
+      "coverage": {
+        "scope": "composer.lock production + development",
+        "advisory_packages": 12,
+        "abandoned_count": 0
+      }
+    },
+    "gitleaks": {
+      "source": "gitleaks",
+      "version": "8.30.1",
+      "started_at": "2026-12-22T05:05:57+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:57+00:00",
+      "duration_seconds": 0.517,
+      "stderr_bytes": 399,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "8008343d97dd326b500376b7dd5c5aff5fffa9d2463400b2374abf91012992ca",
+      "integrity": "Complete",
+      "coverage": {
+        "scope": "Caller 工作樹及 PR merge-base..HEAD",
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework/{cache,views,sessions}"
+        ],
+        "phases": {
+          "tree": {
+            "exit_code": 0,
+            "state": "ran",
+            "scope": "Working Tree",
+            "complete": true
+          },
+          "history": {
+            "exit_code": 0,
+            "state": "ran",
+            "scope": "PR History",
+            "merge_base": "90dd3d805bb48e668565dff89e020619b7084f74",
+            "complete": true
+          }
+        }
+      }
+    },
+    "semgrep-error": {
+      "source": "semgrep-error",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:57+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:58+00:00",
+      "duration_seconds": 1.207,
+      "stderr_bytes": 2066,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 1,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-warning": {
+      "source": "semgrep-warning",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:58+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:06:00+00:00",
+      "duration_seconds": 1.254,
+      "stderr_bytes": 1940,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 1,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-info": {
+      "source": "semgrep-info",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:06:00+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:06:01+00:00",
+      "duration_seconds": 1.209,
+      "stderr_bytes": 533,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 0,
+        "withheld_scanned_count": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "COM-8acf22e09a3a0eb9155f4fcd",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "high",
+      "risk_level": "High",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-149603",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-149603",
+        "https://github.com/advisories/GHSA-6gx6-v73q-47p5"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-149603",
+        "GHSA-6gx6-v73q-47p5",
+        "PKSA-pvfq-js7f-y1vd"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:04+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-98acf18b2821fadc3316dba7",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "high",
+      "risk_level": "High",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Symfony's incorrect parsing of PATH_INFO can lead to limited authorization bypass",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。Symfony's incorrect parsing of PATH_INFO can lead to limited authorization bypass",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-3rg7-wf37-54rm",
+        "https://symfony.com/blog/cve-2025-64500-incorrect-parsing-of-path-info-can-lead-to-limited-authorization-bypass",
+        "https://www.cve.org/CVERecord?id=CVE-2025-64500",
+        "https://nvd.nist.gov/vuln/detail/CVE-2025-64500",
+        "https://github.com/advisories/GHSA-3rg7-wf37-54rm"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2025-64500",
+        "GHSA-3rg7-wf37-54rm",
+        "PKSA-365x-2zjk-pt47"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.50|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.29|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.3.7",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer why-not --locked --tree symfony/http-foundation 5.4.50",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": "5.4.50",
+      "cvss": [
+        {
+          "score": 7.3,
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:L",
+          "source": "GitHub Advisory Database"
+        }
+      ],
+      "source_differences": [
+        "Composer 與 GitHub 的範圍表示不同或包含多個 release 分支。"
+      ],
+      "advisory_candidates": [
+        {
+          "range": "< 5.4.50",
+          "patched": "5.4.50"
+        },
+        {
+          "range": ">= 6.0.0, < 6.4.29",
+          "patched": "6.4.29"
+        },
+        {
+          "range": ">= 7.0.0, < 7.3.7",
+          "patched": "7.3.7"
+        }
+      ],
+      "checked_at": "2026-12-22T05:06:09+00:00",
+      "public_title": "Symfony's incorrect parsing of PATH_INFO can lead to limited authorization bypass",
+      "vendor_references": [
+        "https://github.com/symfony/symfony/security/advisories/GHSA-3rg7-wf37-54rm",
+        "https://symfony.com/blog/cve-2025-64500-incorrect-parsing-of-path-info-can-lead-to-limited-authorization-bypass"
+      ],
+      "verification_reason": null
+    },
+    {
+      "id": "COM-fed4566bba30341683bd8702",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "high",
+      "risk_level": "High",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-151726",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-151726",
+        "https://github.com/advisories/GHSA-h97q-4pp5-xh9v"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-151726",
+        "GHSA-h97q-4pp5-xh9v",
+        "PKSA-zpmq-mjc2-6kzv"
+      ],
+      "affected_version_range": ">=3.4.5,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:01+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-0093b91df776bdbb0082dcef",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-149602",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-149602",
+        "https://github.com/advisories/GHSA-m4pr-6pc7-mv3m"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-149602",
+        "GHSA-m4pr-6pc7-mv3m",
+        "PKSA-mz8x-xq3c-5zzg"
+      ],
+      "affected_version_range": ">=4.1.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:05+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-3e2fe14f31f6ada32cac83d7",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-133748",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-133748",
+        "https://github.com/advisories/GHSA-4q4p-2q78-phfx"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-133748",
+        "GHSA-4q4p-2q78-phfx",
+        "PKSA-7b9s-mkdg-qfhs"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.57|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:06+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-43a527ee9124488606ffcd41",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-135802",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-135802",
+        "https://github.com/advisories/GHSA-5mx8-mwrp-5693"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-135802",
+        "GHSA-5mx8-mwrp-5693",
+        "PKSA-qgp8-6q73-5w6n"
+      ],
+      "affected_version_range": ">=2.0.0,<2.1.0|>=2.1.0,<2.2.0|>=2.2.0,<2.3.0|>=2.3.0,<2.4.0|>=2.4.0,<2.5.0|>=2.5.0,<2.6.0|>=2.6.0,<2.7.0|>=2.7.0,<2.8.0|>=2.8.0,<3.0.0|>=3.0.0,<3.1.0|>=3.1.0,<3.2.0|>=3.2.0,<3.3.0|>=3.3.0,<3.4.0|>=3.4.0,<4.0.0|>=4.0.0,<4.1.0|>=4.1.0,<4.2.0|>=4.2.0,<4.3.0|>=4.3.0,<4.4.0|>=4.4.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:07+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-632efbdb92d8126d3228726a",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-149622",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-149622",
+        "https://github.com/advisories/GHSA-qv5c-256r-43qx"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-149622",
+        "GHSA-qv5c-256r-43qx",
+        "PKSA-n8ny-bp75-h811"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:04+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-6352ae88f7e701e3b1f1a15d",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-118514",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-118514",
+        "https://github.com/advisories/GHSA-jrf8-gvm4-7cgh"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-118514",
+        "GHSA-jrf8-gvm4-7cgh",
+        "PKSA-24ph-xkrh-y79j"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.56|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.50|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.23|>=8.0.0,<8.1.0|>=8.1.0,<8.1.11",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:08+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-992b57e471aee636a886a64e",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-151222",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-151222",
+        "https://github.com/advisories/GHSA-f6gg-v967-vm35"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-151222",
+        "GHSA-f6gg-v967-vm35",
+        "PKSA-8swz-ssf5-k5gj"
+      ],
+      "affected_version_range": ">=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:02+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-ebc4b2ab24a1c802b0a02bfb",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "medium",
+      "risk_level": "Medium",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-149601",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-149601",
+        "https://github.com/advisories/GHSA-x5cx-7px6-whv4"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-149601",
+        "GHSA-x5cx-7px6-whv4",
+        "PKSA-9324-b785-svmw"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:03+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    },
+    {
+      "id": "COM-296582eed70f971536bd332a",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "low",
+      "risk_level": "Low",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Symfony vulnerable to open redirect via browser-sanitized URLs",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。Symfony vulnerable to open redirect via browser-sanitized URLs",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://github.com/symfony/symfony/security/advisories/GHSA-mrqx-rp3w-jpjp",
+        "https://www.cve.org/CVERecord?id=CVE-2024-50345",
+        "https://nvd.nist.gov/vuln/detail/CVE-2024-50345",
+        "https://github.com/advisories/GHSA-mrqx-rp3w-jpjp"
+      ],
+      "status": "New",
+      "expected_finding": true,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2024-50345",
+        "GHSA-mrqx-rp3w-jpjp",
+        "PKSA-b35n-565h-rs4q"
+      ],
+      "affected_version_range": ">=2.0.0,<3.0.0|>=3.0.0,<4.0.0|>=4.0.0,<5.0.0|>=5.0.0,<5.1.0|>=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.46|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.14|>=7.0.0,<7.1.0|>=7.1.0,<7.1.7",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer why-not --locked --tree symfony/http-foundation 5.4.46",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": "5.4.46",
+      "cvss": [
+        {
+          "score": 3.1,
+          "version": "3.1",
+          "vector": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:L/I:N/A:N",
+          "source": "GitHub Advisory Database"
+        },
+        {
+          "score": 2.3,
+          "version": "4.0",
+          "vector": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:N/VA:N/SC:N/SI:N/SA:N",
+          "source": "GitHub Advisory Database"
+        }
+      ],
+      "source_differences": [
+        "Composer 與 GitHub 的範圍表示不同或包含多個 release 分支。"
+      ],
+      "advisory_candidates": [
+        {
+          "range": "< 5.4.46",
+          "patched": "5.4.46"
+        },
+        {
+          "range": ">= 6.0.0, < 6.4.14",
+          "patched": "6.4.14"
+        },
+        {
+          "range": ">= 7.0.0, < 7.1.7",
+          "patched": "7.1.7"
+        }
+      ],
+      "checked_at": "2026-12-22T05:06:09+00:00",
+      "public_title": "Symfony vulnerable to open redirect via browser-sanitized URLs",
+      "vendor_references": [
+        "https://github.com/symfony/symfony/security/advisories/GHSA-mrqx-rp3w-jpjp"
+      ],
+      "verification_reason": null
+    },
+    {
+      "id": "COM-cf7a767372de7c50eb05401a",
+      "scanner": "composer",
+      "finding_type": "vulnerability",
+      "original_severity": "low",
+      "risk_level": "Low",
+      "confidence": "N/A（資料未提供或無法安全確認）",
+      "title": "symfony/http-foundation · 已知套件漏洞",
+      "location": {
+        "path": "composer.json",
+        "start_line": 8,
+        "end_line": 8,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Composer Audit 回報已鎖定套件命中公開公告；公告原文見來源連結。",
+      "description": "鎖定版本落在 Composer 公告的受影響範圍。漏洞成因須依各公告查核。",
+      "impact": "依公告與應用程式實際使用情形確認；CVSS 為公告來源的分數。",
+      "recommendation": "以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。",
+      "verification": "審核 composer.lock 變更，重新執行 Composer Audit 與應用程式回歸測試。",
+      "references": [
+        "https://packagist.org/packages/symfony/http-foundation",
+        "https://getcomposer.org/doc/03-cli.md#audit",
+        "https://www.cve.org/CVERecord?id=CVE-2026-150267",
+        "https://nvd.nist.gov/vuln/detail/CVE-2026-150267",
+        "https://github.com/advisories/GHSA-x8q7-mw72-xcc7"
+      ],
+      "status": "New",
+      "expected_finding": false,
+      "scan_metadata": {
+        "source": "composer",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "identifiers": [
+        "CVE-2026-150267",
+        "GHSA-x8q7-mw72-xcc7",
+        "PKSA-1yx7-9v6p-cqt6"
+      ],
+      "affected_version_range": ">=5.1.0,<5.2.0|>=5.2.0,<5.3.0|>=5.3.0,<5.4.0|>=5.4.0,<5.4.59|>=6.0.0,<6.1.0|>=6.1.0,<6.2.0|>=6.2.0,<6.3.0|>=6.3.0,<6.4.0|>=6.4.0,<6.4.53|>=7.0.0,<7.1.0|>=7.1.0,<7.2.0|>=7.2.0,<7.3.0|>=7.3.0,<7.4.0|>=7.4.0,<7.4.27|>=8.0.0,<8.1.0|>=8.1.0,<8.1.15|>=8.2.0,<8.2.2",
+      "applicability": "Composer 已比對鎖定版本；應用程式是否使用受影響功能仍需確認。",
+      "commands": [
+        "composer why --locked --tree symfony/http-foundation",
+        "composer update symfony/http-foundation --with-all-dependencies --dry-run",
+        "composer audit --locked --abandoned=report"
+      ],
+      "package": "symfony/http-foundation",
+      "locked_version": "v5.4.0",
+      "dependency_scope": "Production",
+      "dependency_type": "Direct",
+      "dependency_chains": {
+        "require": [
+          "symfony/http-foundation"
+        ]
+      },
+      "chain_note": "每個根相依範圍顯示一條最短鏈；無法證實的虛擬套件或替代關係交由 composer why 查核。",
+      "minimum_patched_version": null,
+      "cvss": [],
+      "source_differences": [],
+      "advisory_candidates": [],
+      "checked_at": "2026-12-22T05:06:02+00:00",
+      "public_title": null,
+      "vendor_references": [],
+      "verification_reason": "HTTP 404",
+      "osv_verification_reason": "HTTP 404"
+    }
+  ],
+  "verification": [
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-h97q-4pp5-xh9v",
+      "identifier": "GHSA-h97q-4pp5-xh9v",
+      "checked_at": "2026-12-22T05:06:01+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-h97q-4pp5-xh9v",
+      "identifier": "GHSA-h97q-4pp5-xh9v",
+      "checked_at": "2026-12-22T05:06:02+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-f6gg-v967-vm35",
+      "identifier": "GHSA-f6gg-v967-vm35",
+      "checked_at": "2026-12-22T05:06:02+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-f6gg-v967-vm35",
+      "identifier": "GHSA-f6gg-v967-vm35",
+      "checked_at": "2026-12-22T05:06:02+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-x8q7-mw72-xcc7",
+      "identifier": "GHSA-x8q7-mw72-xcc7",
+      "checked_at": "2026-12-22T05:06:02+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-x8q7-mw72-xcc7",
+      "identifier": "GHSA-x8q7-mw72-xcc7",
+      "checked_at": "2026-12-22T05:06:03+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-x5cx-7px6-whv4",
+      "identifier": "GHSA-x5cx-7px6-whv4",
+      "checked_at": "2026-12-22T05:06:03+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-x5cx-7px6-whv4",
+      "identifier": "GHSA-x5cx-7px6-whv4",
+      "checked_at": "2026-12-22T05:06:04+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-qv5c-256r-43qx",
+      "identifier": "GHSA-qv5c-256r-43qx",
+      "checked_at": "2026-12-22T05:06:04+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-qv5c-256r-43qx",
+      "identifier": "GHSA-qv5c-256r-43qx",
+      "checked_at": "2026-12-22T05:06:04+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-6gx6-v73q-47p5",
+      "identifier": "GHSA-6gx6-v73q-47p5",
+      "checked_at": "2026-12-22T05:06:04+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-6gx6-v73q-47p5",
+      "identifier": "GHSA-6gx6-v73q-47p5",
+      "checked_at": "2026-12-22T05:06:05+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-m4pr-6pc7-mv3m",
+      "identifier": "GHSA-m4pr-6pc7-mv3m",
+      "checked_at": "2026-12-22T05:06:05+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-m4pr-6pc7-mv3m",
+      "identifier": "GHSA-m4pr-6pc7-mv3m",
+      "checked_at": "2026-12-22T05:06:06+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-4q4p-2q78-phfx",
+      "identifier": "GHSA-4q4p-2q78-phfx",
+      "checked_at": "2026-12-22T05:06:06+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-4q4p-2q78-phfx",
+      "identifier": "GHSA-4q4p-2q78-phfx",
+      "checked_at": "2026-12-22T05:06:07+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-5mx8-mwrp-5693",
+      "identifier": "GHSA-5mx8-mwrp-5693",
+      "checked_at": "2026-12-22T05:06:07+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-5mx8-mwrp-5693",
+      "identifier": "GHSA-5mx8-mwrp-5693",
+      "checked_at": "2026-12-22T05:06:07+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-jrf8-gvm4-7cgh",
+      "identifier": "GHSA-jrf8-gvm4-7cgh",
+      "checked_at": "2026-12-22T05:06:08+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "OSV",
+      "url": "https://api.osv.dev/v1/vulns/GHSA-jrf8-gvm4-7cgh",
+      "identifier": "GHSA-jrf8-gvm4-7cgh",
+      "checked_at": "2026-12-22T05:06:08+00:00",
+      "attempts": 1,
+      "status": "Unverified",
+      "reason": "HTTP 404"
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-3rg7-wf37-54rm",
+      "identifier": "GHSA-3rg7-wf37-54rm",
+      "checked_at": "2026-12-22T05:06:09+00:00",
+      "attempts": 1,
+      "status": "Retrieved",
+      "reason": null
+    },
+    {
+      "source": "GitHub Advisory Database",
+      "url": "https://api.github.com/advisories/GHSA-mrqx-rp3w-jpjp",
+      "identifier": "GHSA-mrqx-rp3w-jpjp",
+      "checked_at": "2026-12-22T05:06:09+00:00",
+      "attempts": 1,
+      "status": "Retrieved",
+      "reason": null
+    }
+  ],
+  "maintenance": {
+    "schema_version": "1.0",
+    "policy_date": "2026-12-22",
+    "unknown_reason": "尚未確認。交由維護負責人查核並更新，日期以 YYYY-MM-DD 或 ISO 8601 記載。",
+    "schedule": [
+      [
+        "Composer Audit",
+        "每次 PR、main push、每日"
+      ],
+      [
+        "Semgrep",
+        "每次 PR、main push；每日完整掃描亦包含"
+      ],
+      [
+        "完整資安掃描",
+        "每日 21:23 UTC（台北次日 05:23），涵蓋每週完整掃描"
+      ],
+      [
+        "套件版本及 EOL",
+        "每月"
+      ],
+      [
+        "CI 工具及規則",
+        "每月"
+      ],
+      [
+        "報告與誤判",
+        "每月"
+      ],
+      [
+        "資安政策",
+        "每季"
+      ],
+      [
+        "重大漏洞",
+        "發現後立即評估"
+      ]
+    ],
+    "record_defaults": {
+      "latest_version": null,
+      "official_support_end": null,
+      "last_maintenance": null,
+      "next_maintenance": null,
+      "owner": null,
+      "checked_date": null,
+      "first_found": null,
+      "last_confirmed": null,
+      "remediation_due": null,
+      "remediated_date": null
+    },
+    "records": [
+      {
+        "name": "PHP",
+        "current_version": "8.3",
+        "reference": "https://www.php.net/supported-versions.php",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Composer",
+        "current_version": "v2",
+        "reference": "https://getcomposer.org/download/",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Python",
+        "current_version": "3.12",
+        "reference": "https://devguide.python.org/versions/",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Semgrep",
+        "current_version": "1.182.0",
+        "reference": "https://github.com/semgrep/semgrep/releases",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Gitleaks",
+        "current_version": "8.30.1",
+        "reference": "https://github.com/gitleaks/gitleaks/releases",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Laravel Demo／鎖定套件",
+        "current_version": null,
+        "reference": "https://getcomposer.org/doc/03-cli.md#audit",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      }
+    ]
+  },
+  "status_records_rejected": [],
+  "counts": {
+    "risk": {
+      "Critical": 0,
+      "High": 3,
+      "Medium": 7,
+      "Low": 2,
+      "Informational": 0,
+      "Unknown": 0
+    },
+    "status": {
+      "New": 12,
+      "Triage": 0,
+      "Confirmed": 0,
+      "In Progress": 0,
+      "Fixed": 0,
+      "False Positive": 0,
+      "Accepted Risk": 0
+    },
+    "errors": 0,
+    "expected": 1,
+    "total": 12
+  }
+}

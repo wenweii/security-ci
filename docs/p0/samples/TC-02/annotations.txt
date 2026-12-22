@@ -1,0 +1,2 @@
+::error file=TC02_fake_token.txt,line=2,endLine=2,title=GIT-a04b2c709714ec676ed74101 · security-ci-fake-test-token · 疑似憑證暴露::確認憑證範圍並撤銷或輪替；清理暴露位置，與維護者評估歷史清理需求。
+::error file=TC02_fake_token.txt,line=2,endLine=2,title=GIT-a04b2c709714ec676ed74101 · security-ci-fake-test-token · 疑似憑證暴露::確認憑證範圍並撤銷或輪替；清理暴露位置，與維護者評估歷史清理需求。

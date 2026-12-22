@@ -1,0 +1,12 @@
+::error file=composer.json,line=8,endLine=8,title=COM-8acf22e09a3a0eb9155f4fcd · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-98acf18b2821fadc3316dba7 · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-fed4566bba30341683bd8702 · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-0093b91df776bdbb0082dcef · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-3e2fe14f31f6ada32cac83d7 · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-43a527ee9124488606ffcd41 · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-632efbdb92d8126d3228726a · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-6352ae88f7e701e3b1f1a15d · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-992b57e471aee636a886a64e · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-ebc4b2ab24a1c802b0a02bfb · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-296582eed70f971536bd332a · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。
+::error file=composer.json,line=8,endLine=8,title=COM-cf7a767372de7c50eb05401a · symfony/http-foundation · 已知套件漏洞::以公告核對目前 release 分支的修補版本，檢查相依性並審查 dry run；若無已確認修補版本，人工評估替代套件或暫時緩解措施。

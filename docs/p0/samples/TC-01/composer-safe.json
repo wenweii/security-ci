@@ -1,0 +1,24 @@
+{
+  "scanner": "composer",
+  "scans": {
+    "composer": {
+      "source": "composer",
+      "version": "2.10.3",
+      "started_at": "2026-12-22T05:05:38+00:00",
+      "php_version": "8.5.12",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:39+00:00",
+      "duration_seconds": 1.447,
+      "stderr_bytes": 0,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "integrity": "Complete",
+      "coverage": {
+        "scope": "composer.lock production + development",
+        "advisory_packages": 0,
+        "abandoned_count": 0
+      }
+    }
+  },
+  "findings": []
+}

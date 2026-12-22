@@ -1,0 +1,10 @@
+TC-01 JSON schema and counts valid; synthetic credential absent from every generated file
+TC-02 JSON schema and counts valid; synthetic credential absent from every generated file
+TC-03 JSON schema and counts valid; synthetic credential absent from every generated file
+TC-04 JSON schema and counts valid; synthetic credential absent from every generated file
+TC-05 JSON schema and counts valid; synthetic credential absent from every generated file
+WARNING JSON schema and counts valid; synthetic credential absent from every generated file
+TC-04 advisory check statuses: {'Unverified': 20, 'Retrieved': 2}
+TC-04 advisory records with affected range: 12
+TC-04 advisory records with confirmed patch: 2
+TC-04 advisory records with CVSS: 2

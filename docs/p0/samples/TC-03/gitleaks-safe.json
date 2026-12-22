@@ -1,0 +1,44 @@
+{
+  "scanner": "gitleaks",
+  "scans": {
+    "gitleaks": {
+      "source": "gitleaks",
+      "version": "8.30.1",
+      "started_at": "2026-12-22T05:05:51+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:51+00:00",
+      "duration_seconds": 0.508,
+      "stderr_bytes": 397,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "8008343d97dd326b500376b7dd5c5aff5fffa9d2463400b2374abf91012992ca",
+      "integrity": "Complete",
+      "coverage": {
+        "scope": "Caller 工作樹及 PR merge-base..HEAD",
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework/{cache,views,sessions}"
+        ],
+        "phases": {
+          "tree": {
+            "exit_code": 0,
+            "state": "ran",
+            "scope": "Working Tree",
+            "complete": true
+          },
+          "history": {
+            "exit_code": 0,
+            "state": "ran",
+            "scope": "PR History",
+            "merge_base": "90dd3d805bb48e668565dff89e020619b7084f74",
+            "complete": true
+          }
+        }
+      }
+    }
+  },
+  "findings": []
+}

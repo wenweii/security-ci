@@ -1,0 +1,394 @@
+{
+  "schema_version": "1.0",
+  "run": {
+    "repository": "wenweii/laravel-security-demo",
+    "branch": "test/TC-03",
+    "caller_sha": "45d9702af0e87be1f7221761fc5b115f61d2810e",
+    "central_sha": "787261fa5441c8cfcfbaafacf2db1e6d03cd20d7",
+    "event": "pull_request",
+    "run_id": null,
+    "run_attempt": null,
+    "generated_at": "2026-12-22T05:05:55+00:00",
+    "artifact_retention_requested": "90",
+    "artifact_retention_effective": "90",
+    "platform_retention_setting": null,
+    "started_at": "2026-12-22T05:05:50+00:00",
+    "finished_at": "2026-12-22T05:05:55+00:00",
+    "elapsed_seconds": 5.0
+  },
+  "gate": {
+    "result": "FAIL",
+    "outcomes": {
+      "composer": "success",
+      "gitleaks": "success",
+      "semgrep-error": "failure",
+      "semgrep-warning": "success"
+    }
+  },
+  "scans": {
+    "composer": {
+      "source": "composer",
+      "version": "2.10.3",
+      "started_at": "2026-12-22T05:05:50+00:00",
+      "php_version": "8.5.12",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:51+00:00",
+      "duration_seconds": 1.297,
+      "stderr_bytes": 0,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "integrity": "Complete",
+      "coverage": {
+        "scope": "composer.lock production + development",
+        "advisory_packages": 0,
+        "abandoned_count": 0
+      }
+    },
+    "gitleaks": {
+      "source": "gitleaks",
+      "version": "8.30.1",
+      "started_at": "2026-12-22T05:05:51+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:51+00:00",
+      "duration_seconds": 0.508,
+      "stderr_bytes": 397,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "8008343d97dd326b500376b7dd5c5aff5fffa9d2463400b2374abf91012992ca",
+      "integrity": "Complete",
+      "coverage": {
+        "scope": "Caller 工作樹及 PR merge-base..HEAD",
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework/{cache,views,sessions}"
+        ],
+        "phases": {
+          "tree": {
+            "exit_code": 0,
+            "state": "ran",
+            "scope": "Working Tree",
+            "complete": true
+          },
+          "history": {
+            "exit_code": 0,
+            "state": "ran",
+            "scope": "PR History",
+            "merge_base": "90dd3d805bb48e668565dff89e020619b7084f74",
+            "complete": true
+          }
+        }
+      }
+    },
+    "semgrep-error": {
+      "source": "semgrep-error",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:52+00:00",
+      "exit_code": 1,
+      "finished_at": "2026-12-22T05:05:53+00:00",
+      "duration_seconds": 1.238,
+      "stderr_bytes": 2067,
+      "outcome": "failure",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php",
+          "app/semgrep_fail.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 2,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-warning": {
+      "source": "semgrep-warning",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:53+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:54+00:00",
+      "duration_seconds": 1.246,
+      "stderr_bytes": 1942,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [
+          "app/hello.php",
+          "app/semgrep_fail.php"
+        ],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 2,
+        "withheld_scanned_count": 0
+      }
+    },
+    "semgrep-info": {
+      "source": "semgrep-info",
+      "version": "1.182.0",
+      "started_at": "2026-12-22T05:05:54+00:00",
+      "exit_code": 0,
+      "finished_at": "2026-12-22T05:05:55+00:00",
+      "duration_seconds": 1.246,
+      "stderr_bytes": 533,
+      "outcome": "success",
+      "log_policy": "執行紀錄保留分類、時間、版本、exit code 與大小；原始 stderr 未發布。",
+      "rules_sha256": "c513dd9b0ef8e191d71f4848b0031b2109146514e6377734d34aecf5f74edb67",
+      "integrity": "Complete",
+      "coverage": {
+        "configured_exclusions": [
+          "vendor",
+          "node_modules",
+          "coverage",
+          "public/build",
+          "storage/framework",
+          "storage/logs",
+          "bootstrap/cache"
+        ],
+        "scanned_paths": [],
+        "skipped_paths": [],
+        "failed_paths": [],
+        "scope": "Caller 工作樹",
+        "engine": "OSS",
+        "scanned_count": 0,
+        "withheld_scanned_count": 0
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "SEM-33ffb29acadfde7c05d82666",
+      "scanner": "semgrep",
+      "finding_type": "rule_match",
+      "original_severity": "ERROR",
+      "risk_level": "High",
+      "confidence": "High",
+      "title": "php-no-eval · 規則命中",
+      "location": {
+        "path": "app/semgrep_fail.php",
+        "start_line": 4,
+        "end_line": 4,
+        "commit": null,
+        "reason": null,
+        "annotation_eligible": true
+      },
+      "original_message": "Avoid eval(): executing dynamically built PHP code is dangerous.",
+      "description": "eval 將字串解讀為 PHP。若外部輸入能影響該字串，風險升高。",
+      "impact": "PHP 程序可能執行超出預期的操作。",
+      "recommendation": "以固定允許的操作清單或函式映射處理動態需求；拒絕未知操作。",
+      "verification": "測試允許及未知操作；確認未知操作無副作用，並重新執行 Semgrep。",
+      "references": [
+        "https://www.php.net/manual/en/function.eval.php",
+        "https://cwe.mitre.org/data/definitions/95.html"
+      ],
+      "status": "New",
+      "expected_finding": true,
+      "scan_metadata": {
+        "source": "semgrep-error",
+        "exit_code": 1,
+        "blocking": true
+      },
+      "rule": "php-no-eval",
+      "original_rule_id": "Users.reina.Desktop.Projects.SecurityCI.security-ci.security-ci..github.actions.laravel-security.config.php-no-eval",
+      "cwe": "CWE-95",
+      "owasp": "A03:2021 Injection",
+      "snippet": "N/A（來源片段可能含機密，已整段遮蔽）",
+      "before": "eval(/* 既有運算式 */);",
+      "after": "$operation = $operations[$key] ?? throw new InvalidArgumentException();\n$result = $operation($input);"
+    }
+  ],
+  "verification": [],
+  "maintenance": {
+    "schema_version": "1.0",
+    "policy_date": "2026-12-22",
+    "unknown_reason": "尚未確認。交由維護負責人查核並更新，日期以 YYYY-MM-DD 或 ISO 8601 記載。",
+    "schedule": [
+      [
+        "Composer Audit",
+        "每次 PR、main push、每日"
+      ],
+      [
+        "Semgrep",
+        "每次 PR、main push；每日完整掃描亦包含"
+      ],
+      [
+        "完整資安掃描",
+        "每日 21:23 UTC（台北次日 05:23），涵蓋每週完整掃描"
+      ],
+      [
+        "套件版本及 EOL",
+        "每月"
+      ],
+      [
+        "CI 工具及規則",
+        "每月"
+      ],
+      [
+        "報告與誤判",
+        "每月"
+      ],
+      [
+        "資安政策",
+        "每季"
+      ],
+      [
+        "重大漏洞",
+        "發現後立即評估"
+      ]
+    ],
+    "record_defaults": {
+      "latest_version": null,
+      "official_support_end": null,
+      "last_maintenance": null,
+      "next_maintenance": null,
+      "owner": null,
+      "checked_date": null,
+      "first_found": null,
+      "last_confirmed": null,
+      "remediation_due": null,
+      "remediated_date": null
+    },
+    "records": [
+      {
+        "name": "PHP",
+        "current_version": "8.3",
+        "reference": "https://www.php.net/supported-versions.php",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Composer",
+        "current_version": "v2",
+        "reference": "https://getcomposer.org/download/",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Python",
+        "current_version": "3.12",
+        "reference": "https://devguide.python.org/versions/",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Semgrep",
+        "current_version": "1.182.0",
+        "reference": "https://github.com/semgrep/semgrep/releases",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Gitleaks",
+        "current_version": "8.30.1",
+        "reference": "https://github.com/gitleaks/gitleaks/releases",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      },
+      {
+        "name": "Laravel Demo／鎖定套件",
+        "current_version": null,
+        "reference": "https://getcomposer.org/doc/03-cli.md#audit",
+        "latest_version": null,
+        "official_support_end": null,
+        "last_maintenance": null,
+        "next_maintenance": null,
+        "owner": null,
+        "checked_date": null,
+        "first_found": null,
+        "last_confirmed": null,
+        "remediation_due": null,
+        "remediated_date": null
+      }
+    ]
+  },
+  "status_records_rejected": [],
+  "counts": {
+    "risk": {
+      "Critical": 0,
+      "High": 1,
+      "Medium": 0,
+      "Low": 0,
+      "Informational": 0,
+      "Unknown": 0
+    },
+    "status": {
+      "New": 1,
+      "Triage": 0,
+      "Confirmed": 0,
+      "In Progress": 0,
+      "Fixed": 0,
+      "False Positive": 0,
+      "Accepted Risk": 0
+    },
+    "errors": 0,
+    "expected": 1,
+    "total": 1
+  }
+}

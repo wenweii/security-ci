@@ -1,0 +1,1 @@
+::error file=app/semgrep_fail.php,line=4,endLine=4,title=SEM-33ffb29acadfde7c05d82666 · php-no-eval · 規則命中::以固定允許的操作清單或函式映射處理動態需求；拒絕未知操作。

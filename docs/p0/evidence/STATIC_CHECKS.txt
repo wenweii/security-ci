@@ -1,0 +1,3 @@
+PASS YAML, workflow wiring, permissions, timeout, retention, paths, Python syntax
+PASS Rule files, tool installer, Demo application, lockfile and historical evidence identical to baseline
+PASS Original SHA ancestry and Git whitespace checks

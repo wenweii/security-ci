@@ -1,0 +1,251 @@
+{
+  "TC-01": {
+    "passed": true,
+    "exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "gate": "PASS",
+    "caller_sha": "b6d9a8518b931e8c27c56de3f359e78c449ff725",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "integrity": {
+      "composer": "Complete",
+      "gitleaks": "Complete",
+      "semgrep-error": "Complete",
+      "semgrep-warning": "Complete",
+      "semgrep-info": "Complete"
+    }
+  },
+  "TC-02": {
+    "passed": true,
+    "exit_codes": {
+      "composer": 0,
+      "gitleaks": 1,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "gate": "FAIL",
+    "caller_sha": "b5351025a4c3d35c57842b209e48b813944f1166",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 2,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 2,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 2,
+      "total": 2
+    },
+    "integrity": {
+      "composer": "Complete",
+      "gitleaks": "Complete",
+      "semgrep-error": "Complete",
+      "semgrep-warning": "Complete",
+      "semgrep-info": "Complete"
+    }
+  },
+  "TC-03": {
+    "passed": true,
+    "exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 1,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "gate": "FAIL",
+    "caller_sha": "45d9702af0e87be1f7221761fc5b115f61d2810e",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 1,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 1,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 1,
+      "total": 1
+    },
+    "integrity": {
+      "composer": "Complete",
+      "gitleaks": "Complete",
+      "semgrep-error": "Complete",
+      "semgrep-warning": "Complete",
+      "semgrep-info": "Complete"
+    }
+  },
+  "TC-04": {
+    "passed": true,
+    "exit_codes": {
+      "composer": 1,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "gate": "FAIL",
+    "caller_sha": "fa3822918677de21d3dc5a1643e45af786fe3ee4",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 3,
+        "Medium": 7,
+        "Low": 2,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 12,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 1,
+      "total": 12
+    },
+    "integrity": {
+      "composer": "Complete",
+      "gitleaks": "Complete",
+      "semgrep-error": "Complete",
+      "semgrep-warning": "Complete",
+      "semgrep-info": "Complete"
+    }
+  },
+  "TC-05": {
+    "passed": true,
+    "exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "gate": "PASS",
+    "caller_sha": "171b5fa6f7340e57a88373a868d2fadc8e76fe5c",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 0,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 0,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 0
+    },
+    "integrity": {
+      "composer": "Complete",
+      "gitleaks": "Complete",
+      "semgrep-error": "Complete",
+      "semgrep-warning": "Complete",
+      "semgrep-info": "Complete"
+    }
+  },
+  "WARNING": {
+    "passed": true,
+    "exit_codes": {
+      "composer": 0,
+      "gitleaks": 0,
+      "semgrep-error": 0,
+      "semgrep-warning": 0,
+      "semgrep-info": 0
+    },
+    "gate": "PASS",
+    "caller_sha": "ca327f5d5f98a697f69695c000cf8e48da89c440",
+    "counts": {
+      "risk": {
+        "Critical": 0,
+        "High": 0,
+        "Medium": 1,
+        "Low": 0,
+        "Informational": 0,
+        "Unknown": 0
+      },
+      "status": {
+        "New": 1,
+        "Triage": 0,
+        "Confirmed": 0,
+        "In Progress": 0,
+        "Fixed": 0,
+        "False Positive": 0,
+        "Accepted Risk": 0
+      },
+      "errors": 0,
+      "expected": 0,
+      "total": 1
+    },
+    "integrity": {
+      "composer": "Complete",
+      "gitleaks": "Complete",
+      "semgrep-error": "Complete",
+      "semgrep-warning": "Complete",
+      "semgrep-info": "Complete"
+    }
+  },
+  "Gitleaks edge cases": {
+    "passed": true
+  }
+}

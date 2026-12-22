@@ -1,0 +1,12 @@
+test_composer_classification_and_dependency_locations (test_reporting.ReportTest.test_composer_classification_and_dependency_locations) ... ok
+test_gate_truth_table_uses_original_shell (test_reporting.ReportTest.test_gate_truth_table_uses_original_shell) ... ok
+test_public_sources_are_bounded_and_reconciled (test_reporting.ReportTest.test_public_sources_are_bounded_and_reconciled) ... ok
+test_schema_and_invalid_merge_base (test_reporting.ReportTest.test_schema_and_invalid_merge_base) ... ok
+test_secret_coverage_status_and_safe_publication (test_reporting.ReportTest.test_secret_coverage_status_and_safe_publication) ... ok
+test_semgrep_all_rules_and_missing_coverage (test_reporting.ReportTest.test_semgrep_all_rules_and_missing_coverage) ... ok
+test_summary_overflow_keeps_full_evidence (test_reporting.ReportTest.test_summary_overflow_keeps_full_evidence) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.672s
+
+OK
