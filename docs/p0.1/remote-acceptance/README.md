@@ -1,6 +1,6 @@
 # Security CI P0.1 GitHub Actions 遠端驗收
 
-驗收日期 2026-12-22（Asia/Taipei）。七個 Run 都使用中央程式 SHA `f22932acf72838db15d957eb89213161aec0d1cf`。Demo 的 `security-ci-p0` 固定到此版本的 commit 為 `1f4c256ba174db24a5694543bafd3ab7fe77b6ac`。六個 PR 測試分支以新增 commit 固定中央版本，原 P0 commit 保留為祖先。
+原始驗收日期為 2026-12-22（Asia/Taipei）。下列七個 Run 都使用中央程式 SHA `f22932acf72838db15d957eb89213161aec0d1cf`。Demo 的 `security-ci-p0` 當時固定到此版本的 commit 為 `1f4c256ba174db24a5694543bafd3ab7fe77b6ac`。六個 PR 測試分支以新增 commit 固定中央版本，原 P0 commit 保留為祖先。2026-12-23 的 Semgrep 擴充結果見第 3 節。
 
 | 案例 | Demo PR | GitHub Summary | GitHub Artifact | 本機驗收證據 | 結果 |
 | --- | --- | --- | --- | --- | --- |
@@ -35,3 +35,25 @@
 [Demo PR #11](https://github.com/wenweii/laravel-security-demo/pull/11) 的新 Run 顯示「1 failing check」、`security-gate / security-gate` 標為 Required，Merge pull request 按鈕停用。[對應的失敗 Job](https://github.com/wenweii/laravel-security-demo/actions/runs/50998484699/job/157445612169?pr=11) 與 PR API 的 `mergeable_state=blocked` 一致。PR #10、#14 的成功對照為 `clean`。Demo `main` 的 SHA、protected 狀態、必要檢查名稱及 App ID 在驗收前後一致。
 
 中央 [PR #5](https://github.com/wenweii/security-ci/pull/5) 與 Demo PR #10～#14 仍開啟。[P0 歷史 Run 與 Artifact](../../p0/remote-acceptance/README.md) 獨立保存。損壞或缺失 JSON、runtime timeout 與容量超限仍由本機測試驗證。
+
+## 3. Semgrep 擴充驗收
+
+2026-12-23（Asia/Taipei）在 Demo 的 `security-ci-p0` 分支手動觸發驗收。中央 Semgrep 規則由 5 條增至 10 條。新增 5 條均為 `WARNING`，並附應命中、不應命中的測試與修正指引。修正報告問題後，本機 18 項測試全部通過。 [中央規則、測試與修正指引](https://github.com/wenweii/security-ci/commit/888ba262a7a8742a058fb23a6275631a10b89b19) · [Demo 驗收樣本](https://github.com/wenweii/laravel-security-demo/commit/28c4c6d2e1bb4db42ae34b8d9b0b2f46fae09f81)
+
+| 新規則 | 檢查範圍 | 最終 WARNING 筆數 |
+| --- | --- | ---: |
+| `php-review-request-output` | HTTP 輸入流向 PHP `echo` 或 `print` | 3 |
+| `laravel-review-blade-unescaped-output` | Blade 未轉義輸出 | 2 |
+| `laravel-review-csrf-catch-all-exclusion` | CSRF 排除設定使用全域萬用字元 | 4 |
+| `laravel-review-route-csrf-middleware-removal` | 路由明確移除 Laravel CSRF 中介層 | 3 |
+| `laravel-review-request-in-raw-sql` | HTTP 輸入流向 Laravel 原始 SQL 字串參數 | 3 |
+| **合計** | **5 條規則** | **15** |
+
+| 驗收 | 執行摘要與報告 | 結果 |
+| --- | --- | --- |
+| 首次執行 #28 | [GitHub Actions Summary](https://github.com/wenweii/laravel-security-demo/actions/runs/51234254880) · [security-ci-report](https://github.com/wenweii/laravel-security-demo/actions/runs/51234254880/artifacts/17621119320) | 15 筆 WARNING，**Gate PASS**。其中 3 筆路由 CSRF 命中顯示為 `Unknown`，缺少規則名稱與專屬修正指引。另有 1 筆中介層樣本的長路徑觸發報告遮蔽。 |
+| 修正後執行 #29 | [GitHub Actions Summary](https://github.com/wenweii/laravel-security-demo/actions/runs/51234821790) · [security-ci-report](https://github.com/wenweii/laravel-security-demo/actions/runs/51234821790/artifacts/17622655080) | 1 項檢查為 WARNING，包含 15 筆 Finding。Semgrep WARNING 執行成功，exit code 為 `0`，掃描執行錯誤為 `0`。15 筆均有規則名稱、檔案位置與修正指引，**Gate PASS**。 |
+
+首次執行時，Semgrep 回傳的路由 CSRF 規則 ID 含 Runner 設定路徑前綴，超過報告欄位的 160 字元上限，導致報告無法對應修正目錄。中央修正加入回歸測試，允許報告從過長的 ID 取回修正目錄中已知的規則名稱，並繼續對完整 ID 套用公開欄位限制。Demo 更新為修正後的中央 SHA，並縮短中介層樣本檔名，使路徑通過既有安全檢查。 [中央報告修正 `40a0c37`](https://github.com/wenweii/security-ci/commit/40a0c3752d3d69f526f1e927a177c258f35341f2) · [最終 Demo 提交 `a29e8cb`](https://github.com/wenweii/laravel-security-demo/commit/a29e8cbbc4ebb6c858878af9070e53548cb26063)
+
+Composer 擴充、每月排程與 `main` 部署維持暫緩。
