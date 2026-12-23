@@ -55,8 +55,14 @@ def parse_semgrep(scan, raw):
             continue
         extra = match["extra"]
         path = path_name(match.get("path"))
-        full_rule = token(match.get("check_id"), RULE_ID)
+        reported_rule = match.get("check_id")
+        full_rule = token(reported_rule, RULE_ID)
         name = full_rule.rsplit(".", 1)[-1] if full_rule else None
+        if name is None and isinstance(reported_rule, str):
+            # A runner's config path can exceed the public field's length limit.
+            suffix = reported_rule.rsplit(".", 1)[-1]
+            if suffix in CATALOG:
+                name = suffix
         severity = token(extra.get("severity"), r"ERROR|WARNING|INFO|INVENTORY|EXPERIMENT")
         loc = location(path, (match.get("start") or {}).get("line"), (match.get("end") or {}).get("line"))
         recipe = CATALOG.get(name, {})

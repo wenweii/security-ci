@@ -155,6 +155,25 @@ class ReportTest(unittest.TestCase):
             self.assertEqual(result["scans"]["semgrep-error"]["integrity"], "Incomplete")
             self.assertIn("掃描資料不完整", render(result))
 
+    def test_semgrep_keeps_catalog_rule_when_runner_prefix_is_too_long_to_publish(self):
+        name = "laravel-review-route-csrf-middleware-removal"
+        prefix = "home.runner.work.laravel-security-demo.laravel-security-demo.security-ci-source..github.actions.laravel-security.config."
+        match = self.semgrep(name, "WARNING", "routes/web.php")
+        match["check_id"] = prefix + name
+        self.assertGreater(len(match["check_id"]), 160)
+        unknown = dict(match, check_id=prefix + FAKE)
+        findings, complete, _ = parse_semgrep({"source": "semgrep-warning", "exit_code": 0},
+            {"results": [match, unknown], "errors": [], "paths": {"scanned": ["routes/web.php"]}})
+
+        self.assertTrue(complete)
+        known, unrecognized = findings
+        self.assertEqual(known["rule"], name)
+        self.assertEqual(known["recommendation"], CATALOG[name]["recommendation"])
+        self.assertIsNone(known["original_rule_id"])
+        self.assertIsNone(unrecognized["rule"])
+        self.assertIsNone(unrecognized["original_rule_id"])
+        self.assertNotIn(FAKE, json.dumps(findings))
+
     def test_secret_coverage_status_and_safe_publication(self):
         self.fixtures()
         record = {"File": "app/a,%.php", "StartLine": 2, "EndLine": 2, "RuleID": "security-ci-fake-test-token",
