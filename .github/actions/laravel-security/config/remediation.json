@@ -48,5 +48,55 @@
     "after": "$archive = new ZipArchive();\nif ($archive->open($trustedArchivePath) !== true) {\n    throw new RuntimeException('Cannot open archive');\n}",
     "verification": "驗證合法檔案可處理、拒絕無效路徑，並確認無 shell 程序被啟動。",
     "references": ["https://www.php.net/manual/en/function.proc-open.php", "https://cwe.mitre.org/data/definitions/78.html"]
+  },
+  "php-review-request-output": {
+    "message": "Escape request data for the output context before writing HTML.", "cwe": "CWE-79", "owasp": "A05:2025 Injection", "risk": "High", "confidence": "Medium",
+    "description": "在同一函式內，規則偵測到 HTTP 輸入流向 PHP 直接輸出。請確認回應型別與輸出位置。",
+    "impact": "在 HTML 回應中，未正確編碼的文字可能被瀏覽器解讀為標記或指令。",
+    "recommendation": "HTML 文字使用 Blade 預設跳脫或 htmlspecialchars 搭配正確的字元編碼。JavaScript、URL 等位置需依各自的輸出情境處理。",
+    "before": "echo /* 要呈現的文字 */;",
+    "after": "echo htmlspecialchars($label, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');",
+    "verification": "測試包含引號、尖括號及非 ASCII 字元的普通文字，確認在對應輸出位置被當成文字顯示，再重跑 Semgrep。",
+    "references": ["https://www.php.net/manual/en/function.htmlspecialchars.php", "https://cwe.mitre.org/data/definitions/79.html"]
+  },
+  "laravel-review-blade-unescaped-output": {
+    "message": "Review unescaped Blade output and prefer escaped interpolation for text.", "cwe": "CWE-79", "owasp": "A05:2025 Injection", "risk": "High", "confidence": "Medium",
+    "description": "Blade 未轉義輸出會直接呈現 HTML。規則辨識語法，資料來源與用途需由工程師確認。",
+    "impact": "未經審查的 HTML 內容可能導致跨站指令碼問題。",
+    "recommendation": "一般文字使用 Blade 預設跳脫。若功能必須顯示富文字，使用依團隊政策設定的 HTML 清理器，並記錄允許呈現的內容。",
+    "before": "{!! $label !!}",
+    "after": "{{ $label }}",
+    "verification": "驗證一般文字會被跳脫。核准的富文字另驗證清理器僅接受允許的標記與屬性。",
+    "references": ["https://laravel.com/docs/12.x/blade#displaying-unescaped-data", "https://cwe.mitre.org/data/definitions/79.html"]
+  },
+  "laravel-review-csrf-catch-all-exclusion": {
+    "message": "Remove the catch-all CSRF exception and review any narrowly scoped exceptions.", "cwe": "CWE-352", "owasp": "A01:2025 Broken Access Control", "risk": "High", "confidence": "High",
+    "description": "Laravel 的 CSRF 排除清單包含全域萬用字元。需確認受影響路由與其他驗證控制。",
+    "impact": "仰賴瀏覽器工作階段的寫入路由可能失去框架的請求偽造防護。",
+    "recommendation": "移除全域例外並保留預設中介層。若外部 webhook 確實需要例外，限制為經審查的端點，並驗證提供者的簽章。",
+    "before": "// 檢查 bootstrap/app.php 或 CSRF 中介層的排除清單。",
+    "after": "// 從清單移除全域萬用字元；沒有核准例外時省略自訂排除設定。",
+    "verification": "在啟用實際中介層的整合環境驗證標準表單可提交，缺少有效防護資訊的寫入請求會被拒絕，並確認核准 webhook 仍會驗證簽章。",
+    "references": ["https://laravel.com/docs/12.x/csrf#excluding-uris-from-csrf-protection", "https://laravel.com/docs/13.x/csrf#excluding-uris", "https://cwe.mitre.org/data/definitions/352.html"]
+  },
+  "laravel-review-route-csrf-middleware-removal": {
+    "message": "Review route removal of Laravel CSRF protection and retain it on session-authenticated routes.", "cwe": "CWE-352", "owasp": "A01:2025 Broken Access Control", "risk": "High", "confidence": "Medium",
+    "description": "路由定義明確排除了 Laravel CSRF 中介層。請檢視路由群組、工作階段認證與預期例外。",
+    "impact": "使用 Cookie 或工作階段認證的寫入路由可能失去框架的請求偽造防護。",
+    "recommendation": "在一般 web 寫入路由保留 CSRF 中介層。外部 webhook 例外須經審查並使用提供者的簽章驗證。",
+    "before": "// 檢查路由上的 withoutMiddleware 是否排除了 CSRF 中介層。",
+    "after": "Route::post('/preferences', [PreferencesController::class, 'update']);",
+    "verification": "確認路由仍在啟用保護的 web 中介層群組，並以實際中介層驗證合法表單與缺少有效防護資訊的請求結果。",
+    "references": ["https://laravel.com/docs/12.x/middleware#excluding-middleware", "https://laravel.com/docs/13.x/upgrade#request-forgery-protection", "https://cwe.mitre.org/data/definitions/352.html"]
+  },
+  "laravel-review-request-in-raw-sql": {
+    "message": "Keep raw SQL constant and pass request data as bound parameters.", "cwe": "CWE-89", "owasp": "A05:2025 Injection", "risk": "High", "confidence": "Medium",
+    "description": "在同一函式內，HTTP 輸入流向 Laravel 資料庫 API 的 SQL 字串參數。",
+    "impact": "查詢條件可能超出應用程式預期的資料讀寫範圍。",
+    "recommendation": "將查詢結構固定，使用 Query Builder 或 SQL 參數繫結傳遞資料值。欄位、表名及排序方向等 SQL 結構使用固定映射或允許清單。",
+    "before": "DB::select(/* 含有外部輸入的 SQL 字串 */);",
+    "after": "DB::select('select id from users where email = ?', [$email]);",
+    "verification": "用包含引號的合法資料與無效資料驗證查詢條件與結果範圍，並確認變更後通過掃描。",
+    "references": ["https://laravel.com/docs/12.x/database#running-a-select-query", "https://laravel.com/docs/12.x/queries#raw-methods", "https://cwe.mitre.org/data/definitions/89.html"]
   }
 }

@@ -41,7 +41,7 @@ Summary 依 FAIL、WARNING、PASS、NOT_APPLICABLE 呈現，四項檢查與 Find
 ## 1.3 設定與驗證
 
 - [.github/actions/laravel-security/config/findings.schema.json](.github/actions/laravel-security/config/findings.schema.json) 定義 Finding 格式。
-- [.github/actions/laravel-security/config/remediation.json](.github/actions/laravel-security/config/remediation.json) 收錄現有五條規則的修正建議。
+- [.github/actions/laravel-security/config/remediation.json](.github/actions/laravel-security/config/remediation.json) 收錄 Semgrep 規則的修正建議。
 - [.github/actions/laravel-security/config/finding-status.json](.github/actions/laravel-security/config/finding-status.json) 記錄人工審查與 Demo 預期案例。
 - [.github/actions/laravel-security/config/maintenance.json](.github/actions/laravel-security/config/maintenance.json) 記錄查核週期、工具與人工作業。
 - [P0.1 格式規格](COMPACT_SUMMARY_SPEC.md)、[修改前](COMPACT_SUMMARY_BEFORE.md)、[修改後](COMPACT_SUMMARY_AFTER.md)及[獨立驗收](COMPACT_SUMMARY_VERIFICATION.md)。
@@ -51,3 +51,15 @@ Summary 依 FAIL、WARNING、PASS、NOT_APPLICABLE 呈現，四項檢查與 Find
 python3 -m unittest discover -s tests -v
 git diff --check
 ```
+
+### 1.3.1 新增的 Semgrep WARNING 規則
+
+| 規則 | 提示範圍 |
+| --- | --- |
+| `php-review-request-output` | 同一函式內可辨識的 HTTP 輸入流向 PHP `echo` 或 `print` |
+| `laravel-review-blade-unescaped-output` | `.blade.php` 中的未轉義輸出，用途及資料來源需人工確認 |
+| `laravel-review-csrf-catch-all-exclusion` | Laravel 啟動設定或 CSRF 中介層的全域萬用字元排除 |
+| `laravel-review-route-csrf-middleware-removal` | `routes/` 下明確移除 Laravel CSRF 中介層的路由 |
+| `laravel-review-request-in-raw-sql` | 同一函式內可辨識的 HTTP 輸入流入 Laravel Facade 或 Query Builder 的原始 SQL 參數 |
+
+將 CI 使用的 Semgrep `1.182.0` 放入 `PATH`，從中央 Repository 執行 `python3 -m unittest discover -s tests -p test_semgrep_rules.py -v`。測試使用與 CI 相同的掃描參數，檢查應命中及不應命中的位置，並驗證報告的修正指引及 `WARNING` 命中後的 exit code。樣本只供靜態掃描。

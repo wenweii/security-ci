@@ -50,3 +50,162 @@ rules:
       category: security
       confidence: MEDIUM
       cwe: 'CWE-78'
+
+  - id: php-review-request-output
+    message: 'Escape request data for the output context before writing HTML.'
+    languages: [php]
+    severity: WARNING
+    mode: taint
+    pattern-sources: &php-request-inputs
+      - pattern-either:
+          - pattern: $_GET[...]
+          - pattern: $_POST[...]
+          - pattern: $_REQUEST[...]
+          - pattern: request($KEY, ...)
+          - pattern: request()->input(...)
+          - pattern: request()->query(...)
+          - patterns:
+              - pattern-inside: |
+                  function $FUNCTION(..., $TYPE $REQUEST, ...) {
+                    ...
+                  }
+              - metavariable-pattern:
+                  metavariable: $TYPE
+                  pattern-either:
+                      - pattern: Illuminate\Http\Request
+                      - pattern: \Illuminate\Http\Request
+              - pattern-either:
+                  - pattern: $REQUEST->input(...)
+                  - pattern: $REQUEST->query(...)
+        exact: true
+    pattern-sanitizers:
+      - pattern-either:
+          - pattern: htmlspecialchars(...)
+          - pattern: htmlentities(...)
+          - pattern: e(...)
+        exact: true
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: echo $VALUE;
+              - pattern: print $VALUE;
+          - focus-metavariable: $VALUE
+    metadata:
+      category: security
+      confidence: MEDIUM
+      cwe: 'CWE-79'
+
+  - id: laravel-review-blade-unescaped-output
+    message: 'Review unescaped Blade output and prefer escaped interpolation for text.'
+    languages: [generic]
+    severity: WARNING
+    paths:
+      include:
+        - '**/*.blade.php'
+    # Blade comments and verbatim blocks contain literal template text.
+    pattern-regex: '(?s)(?:\{\{--.*?--\}\}|@verbatim\b.*?@endverbatim\b)(*SKIP)(*F)|(?<!@)\{!!.+?!!\}'
+    metadata:
+      category: security
+      confidence: MEDIUM
+      cwe: 'CWE-79'
+
+  - id: laravel-review-csrf-catch-all-exclusion
+    message: 'Remove the catch-all CSRF exception and review any narrowly scoped exceptions.'
+    languages: [php]
+    severity: WARNING
+    paths:
+      include:
+        - '**/bootstrap/app.php'
+        - '**/app/Http/Middleware/*.php'
+    patterns:
+      - pattern-either:
+          - patterns:
+              - pattern-either:
+                  - pattern: '$MIDDLEWARE->$CONFIGURE(..., except: [..., $URI, ...], ...)'
+                  - pattern: $MIDDLEWARE->$CONFIGURE([..., $URI, ...], ...)
+              - metavariable-regex:
+                  metavariable: $CONFIGURE
+                  regex: '^(?:validateCsrfTokens|preventRequestForgery)$'
+          - patterns:
+              - pattern: |
+                  class $CLASS extends $BASE {
+                    ...
+                    protected $except = [..., $URI, ...];
+                    ...
+                  }
+              - metavariable-pattern:
+                  metavariable: $BASE
+                  pattern-either:
+                      - pattern: Illuminate\Foundation\Http\Middleware\VerifyCsrfToken
+                      - pattern: \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken
+                      - pattern: Illuminate\Foundation\Http\Middleware\ValidateCsrfToken
+                      - pattern: \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken
+                      - pattern: Illuminate\Foundation\Http\Middleware\PreventRequestForgery
+                      - pattern: \Illuminate\Foundation\Http\Middleware\PreventRequestForgery
+      - metavariable-regex:
+          metavariable: $URI
+          regex: '^[''"]/?\*[''"]$'
+      - focus-metavariable: $URI
+    metadata:
+      category: security
+      confidence: HIGH
+      cwe: 'CWE-352'
+
+  - id: laravel-review-route-csrf-middleware-removal
+    message: 'Review route removal of Laravel CSRF protection and retain it on session-authenticated routes.'
+    languages: [php]
+    severity: WARNING
+    paths:
+      include:
+        - '**/routes/**/*.php'
+    patterns:
+      - pattern-either:
+          - pattern: $ROUTE->withoutMiddleware($CSRF)
+          - pattern: $ROUTE->withoutMiddleware([..., $CSRF, ...])
+      - metavariable-regex:
+          metavariable: $CSRF
+          regex: '(?i)^(?:\\)?(?:\w+\\)*\w+\s*::\s*class$'
+      - metavariable-pattern:
+          metavariable: $CSRF
+          pattern-either:
+              - pattern: Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class
+              - pattern: \Illuminate\Foundation\Http\Middleware\VerifyCsrfToken::class
+              - pattern: Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class
+              - pattern: \Illuminate\Foundation\Http\Middleware\ValidateCsrfToken::class
+              - pattern: Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class
+              - pattern: \Illuminate\Foundation\Http\Middleware\PreventRequestForgery::class
+              - pattern: App\Http\Middleware\VerifyCsrfToken::class
+              - pattern: \App\Http\Middleware\VerifyCsrfToken::class
+      - focus-metavariable: $CSRF
+    metadata:
+      category: security
+      confidence: MEDIUM
+      cwe: 'CWE-352'
+
+  - id: laravel-review-request-in-raw-sql
+    message: 'Keep raw SQL constant and pass request data as bound parameters.'
+    languages: [php]
+    severity: WARNING
+    mode: taint
+    pattern-sources: *php-request-inputs
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - patterns:
+                  - pattern-either:
+                      - pattern: Illuminate\Support\Facades\DB::$METHOD($SQL, ...)
+                      - pattern: \Illuminate\Support\Facades\DB::$METHOD($SQL, ...)
+                      - pattern: DB::$METHOD($SQL, ...)
+                  - metavariable-regex:
+                      metavariable: $METHOD
+                      regex: '^(?:raw|select|selectOne|scalar|statement|insert|update|delete)$'
+              - patterns:
+                  - pattern: $QUERY->$METHOD($SQL, ...)
+                  - metavariable-regex:
+                      metavariable: $METHOD
+                      regex: '^(?:selectRaw|whereRaw|orWhereRaw|havingRaw|orHavingRaw|orderByRaw|groupByRaw)$'
+          - focus-metavariable: $SQL
+    metadata:
+      category: security
+      confidence: MEDIUM
+      cwe: 'CWE-89'
