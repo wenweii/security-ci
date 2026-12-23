@@ -14,7 +14,8 @@ SOURCES = ("composer", "gitleaks", "semgrep-error", "semgrep-warning", "semgrep-
 
 def command(source):
     if source == "composer":
-        return ["composer", "audit", "--locked", "--abandoned=report", "--no-interaction", "--format=json"]
+        return ["composer", "audit", "--locked", "--abandoned=report", "--no-interaction", "--no-plugins",
+                "--no-scripts", "--format=json"]
     if source == "gitleaks":
         return ["bash", str(ROOT / "scripts/scan-gitleaks.sh")]
     args = ["semgrep", "scan", "--config", str(CONFIG / "laravel-security.yml"),

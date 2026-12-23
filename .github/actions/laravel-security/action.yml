@@ -118,6 +118,7 @@ runs:
         RAW: ${{ steps.evidence.outputs.raw }}
         PUBLISHED: ${{ steps.evidence.outputs.published }}
         COMPOSER_RESULT: ${{ steps.composer_audit.outcome }}
+        COMPOSER_POLICY_BASE_SHA: ${{ github.event.pull_request.base.sha || 'full' }}
         GITLEAKS_RESULT: ${{ steps.gitleaks.outcome }}
         SEMGREP_ERROR_RESULT: ${{ steps.semgrep_error.outcome }}
         SEMGREP_WARNING_RESULT: ${{ steps.semgrep_warning.outcome }}

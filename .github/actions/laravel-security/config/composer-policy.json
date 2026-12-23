@@ -1,0 +1,10 @@
+{
+  "approved_public_packages": {
+    "psr/log": {"repository": "github.com/php-fig/log"}
+  },
+  "approved_repositories": [],
+  "approved_plugins": [],
+  "public_source_hosts": ["github.com", "gitlab.com", "bitbucket.org"],
+  "public_dist_hosts": ["api.github.com", "codeload.github.com", "github.com", "gitlab.com", "bitbucket.org"],
+  "stale_release_days": 730
+}

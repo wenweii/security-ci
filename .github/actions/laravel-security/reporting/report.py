@@ -9,7 +9,8 @@ import subprocess
 
 from advisories import Verification
 from compact import SUMMARY_LIMIT, read_registry, render
-from composer_report import parse_composer
+from composer_policy import review
+from composer_report import Dependencies, parse_composer
 from model import CONFIG, POLICIES, RISKS, STATUSES, dump, load, now, path_name, scan_issue, sha, token
 from model import apply_status
 from source_reports import parse_semgrep, report_gitleaks
@@ -93,6 +94,14 @@ def build_report(raw, workspace, outcomes, env, verifier, registry=None):
     for source in (*POLICIES, "semgrep-info"):
         found, scans[source] = collect_scan(source, raw, workspace, verifier, outcomes)
         entries.extend(found)
+    if revision := env.get("COMPOSER_POLICY_BASE_SHA"):
+        try:
+            policy_findings, policy_coverage = review(scans["composer"], Dependencies(workspace), workspace, revision)
+        except (AttributeError, KeyError, OSError, TypeError, ValueError):
+            policy_findings = []
+            policy_coverage = {"scope": "locked inventory", "complete": False}
+        entries.extend(policy_findings)
+        scans["composer"]["source_policy"] = policy_coverage
     # A history location links to the scanned commit. Annotate the checkout only
     # when the blob is the same at both revisions.
     origin_blobs = {}

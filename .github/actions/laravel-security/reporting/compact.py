@@ -369,6 +369,9 @@ def render(report, limit=None, *, registry=None, lookup="未執行查核", workf
     ]
     if any(scan.get("integrity") != "Complete" for scan in report["scans"].values()):
         intro += ["**掃描資料不完整。檢查分類與原 Security Gate outcome 分開呈現。**", ""]
+    if policy := report["scans"].get("composer", {}).get("source_policy"):
+        state = "已完成" if policy.get("complete") else "資料不完整，需人工查核"
+        intro += [f'**Composer 來源政策** {state} · {md(policy.get("scope"))} · {md(policy.get("advisories"))} 筆提醒', ""]
     intro = "\n".join(intro) + "\n"
     grouped = {name: [key for key in CHECKS if results[key] == name] for name in CLASSES}
     for category in ("FAIL", "WARNING"):
